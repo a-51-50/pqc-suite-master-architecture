@@ -65,6 +65,8 @@ test in this repository; `NEXT` means required before production.
 | Oversized request body rejected | PASS |
 | Matching SPKI pin accepted | PASS |
 | Wrong SPKI pin rejected | PASS |
+| Classical cert rejected under `--require-pqc-cert` | PASS |
+| ML-DSA OID matcher | PASS (unit) |
 | TLS resumption/0-RTT disabled in code | PASS (inspection) |
 | Negotiated group checked | PASS (integration) |
 | Rustls fallback CVE pin | PASS (dependency) |
