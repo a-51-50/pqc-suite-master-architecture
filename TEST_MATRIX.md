@@ -1,0 +1,115 @@
+# Test matrix
+
+Status as of the v0.1 implementation. `PASS` means covered by an executable
+test in this repository; `NEXT` means required before production.
+
+## 1. Master / conformance
+
+| Check | Status |
+|---|---|
+| Three project folders are discoverable | PASS |
+| Signer and proxy are separate Cargo packages | PASS |
+| No path dependency between signer and proxy | PASS |
+| Both projects are `publish = false` | PASS |
+| Master docs contain threat model and integration markers | PASS |
+| `--run-tests` executes both suites | PASS |
+| `--slow` adds SLH-DSA-128s | PASS |
+
+## 2. `pqc-dkg-signer`
+
+| Test | Status |
+|---|---|
+| Sign + verify ML-DSA-65 happy path | PASS |
+| Tampered `merkleRoot` fails | PASS |
+| Tampered `eip712Digest` fails | PASS |
+| Tampered metadata (`created`) breaks the signature | PASS |
+| Profile tamper/downgrade fails | PASS |
+| Public-key substitution fails | PASS |
+| Wrong author under policy fails | PASS |
+| Expired attestation fails | PASS |
+| Revoked key fails | PASS |
+| Missing trust store fails closed | PASS |
+| Explicit integrity-only mode works | PASS |
+| Encrypted key file round-trip | PASS |
+| Wrong passphrase fails | PASS |
+| Key-file tamper fails | PASS |
+| Canonical bytes change with metadata | PASS |
+| Key ID matches public key | PASS |
+| Invalid trust-store key length rejected | PASS |
+| `expires <= created` rejected | PASS |
+| Invalid seal fields rejected | PASS |
+| Proof JSON size is bounded | PASS |
+| Trust-store upsert/revoke | PASS |
+| Evidence-bundle round-trip | PASS |
+| Evidence-bundle data/trust tamper fails | PASS |
+| SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
+| ACVP/cross-implementation vectors | NEXT |
+| Fuzz canonicalization/proof parsing | NEXT |
+| HSM/OS keystore integration | NEXT |
+| Key rotation CLI | NEXT |
+
+## 3. `pqc-tls-proxy-connector`
+
+| Test | Status |
+|---|---|
+| Strict hybrid upstream succeeds | PASS |
+| Auth header is stripped and proxy token injected | PASS |
+| Strict mode rejects X25519-only upstream | PASS |
+| `PQC_HANDSHAKE_REQUIRED` error code | PASS |
+| Legacy mode allows X25519 + warning header | PASS |
+| Health reports strict mode and group | PASS |
+| Client token enforced | PASS |
+| POST body forwarded to a lifecycle route | PASS |
+| Upstream 409 status/body preserved | PASS |
+| Non-`/api` paths rejected | PASS |
+| Oversized request body rejected | PASS |
+| Matching SPKI pin accepted | PASS |
+| Wrong SPKI pin rejected | PASS |
+| TLS resumption/0-RTT disabled in code | PASS (inspection) |
+| Negotiated group checked | PASS (integration) |
+| Rustls fallback CVE pin | PASS (dependency) |
+| Upstream certificate failure mapping | NEXT |
+| Streaming/SSE backpressure tests | NEXT |
+| HTTP/2 upstream | NEXT |
+| DKG async job round-trip | NEXT |
+| Live DKG V10 integration | NEXT |
+| Load/soak test | NEXT |
+| Audit log + metrics assertions | NEXT |
+
+## 4. Cross-project / end-to-end
+
+| Test | Status |
+|---|---|
+| DKG finalize -> signer -> companion proof -> verify | NEXT (requires live node) |
+| Companion KA publish and fetch | NEXT |
+| Author-wallet key-binding attestation | NEXT |
+| Revocation lookup at verification time | NEXT |
+| On-chain root cross-check | NEXT |
+| Evidence bundle PDF/certificate packaging | NEXT |
+
+## 5. Acceptance criteria for v0.1
+
+- Both Rust projects compile on stable Rust and `cargo test` passes.
+- Strict TLS mode cannot fall back to a classical group.
+- Signer verification is invalid on any metadata, signature, key, author,
+  expiry or binding failure.
+- Signer and proxy remain independent packages.
+- Master doctor exits non-zero if a project is missing, merged, or lacks the
+  required security markers.
+- Residual risks are documented and visible to operators.
+
+## 6. Commands
+
+```powershell
+# master
+cargo run -- --root .. --run-tests
+
+# signer
+cd "..\SPEC pqc-dkg-signer — Hibridni PQC omotač za OriginTrail Knowledge Assets"
+cargo test
+cargo test --features slh-dsa-128s
+
+# proxy
+cd "..\SPEC pqc-tls-proxy-connector — Fail-Closed Hibridni TLS 1.3 & DKG Konektor"
+cargo test
+```
