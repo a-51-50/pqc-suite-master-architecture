@@ -95,9 +95,10 @@ validated by the configured roots, but the proxy does not assert that the
 upstream certificate is PQC by default. A private ML-DSA CA can close that gap;
 the public web PKI cannot yet. The experimental `--require-pqc-cert` flag
 requires both the leaf certificate signature and the leaf SubjectPublicKeyInfo
-algorithm to be ML-DSA-44/65/87. Its positive path needs a real private ML-DSA
-CA; the local suite covers the negative classical-certificate case and the OID
-matcher.
+algorithm to be ML-DSA-44/65/87. The integration suite generates an ML-DSA-65
+certificate/key and validates the positive handshake; an ECDSA certificate is
+rejected. A production deployment still needs its own private ML-DSA CA and
+trust distribution.
 
 ## 6. Components and failure modes
 

@@ -70,6 +70,8 @@ This separation is checked by `separation.signer-no-proxy` and
   (FIPS 204), with optional SLH-DSA-128s (FIPS 205).
 - Hybrid TLS 1.3 key exchange with `X25519MLKEM768` (RFC 10024), strict
   fail-closed behavior, and negotiated-group verification.
+- A private-PKI ML-DSA certificate policy (`--require-pqc-cert`), tested with a
+  generated ML-DSA-65 certificate and key.
 - Key binding, rotation, revocation, expiry and replay context in the proof.
 - Detached proof placement compatible with DKG V10 without a hard fork.
 
