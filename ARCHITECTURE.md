@@ -92,8 +92,12 @@ classical group is used.
 
 Hybrid KEX protects confidentiality. Certificate authentication is still
 validated by the configured roots, but the proxy does not assert that the
-upstream certificate is PQC. A private ML-DSA CA can close that gap; the public
-web PKI cannot yet.
+upstream certificate is PQC by default. A private ML-DSA CA can close that gap;
+the public web PKI cannot yet. The experimental `--require-pqc-cert` flag
+requires both the leaf certificate signature and the leaf SubjectPublicKeyInfo
+algorithm to be ML-DSA-44/65/87. Its positive path needs a real private ML-DSA
+CA; the local suite covers the negative classical-certificate case and the OID
+matcher.
 
 ## 6. Components and failure modes
 
