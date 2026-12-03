@@ -42,6 +42,8 @@ test in this repository; `NEXT` means required before production.
 | Trust-store upsert/revoke | PASS |
 | Evidence-bundle round-trip | PASS |
 | Evidence-bundle data/trust tamper fails | PASS |
+| Companion DKG quads generated | PASS |
+| Mock DKG lifecycle publish through proxy | PASS |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
 | ACVP/cross-implementation vectors | NEXT |
 | Fuzz canonicalization/proof parsing | NEXT |
@@ -82,8 +84,9 @@ test in this repository; `NEXT` means required before production.
 
 | Test | Status |
 |---|---|
-| DKG finalize -> signer -> companion proof -> verify | NEXT (requires live node) |
-| Companion KA publish and fetch | NEXT |
+| DKG finalize -> signer -> companion proof -> verify | PASS (mock DKG); live NEXT |
+| Companion KA publish lifecycle | PASS (mock DKG); live NEXT |
+| Companion KA fetch and on-chain check | NEXT |
 | Author-wallet key-binding attestation | NEXT |
 | Revocation lookup at verification time | NEXT |
 | On-chain root cross-check | NEXT |
