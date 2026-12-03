@@ -190,6 +190,8 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "TrustStore",
             "PqcSealAttestation",
             "EvidenceBundle",
+            "CompanionPlan",
+            "publish_bundle",
         ],
     ));
     checks.push(contains_check(
@@ -204,6 +206,10 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(file_check(
         &dir.join("src/bundle.rs"),
         "signer.evidence-bundle",
+    ));
+    checks.push(file_check(
+        &dir.join("src/dkg.rs"),
+        "signer.companion-publisher",
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(
