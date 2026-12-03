@@ -101,9 +101,17 @@ Agent / MCP
           schemeVersion, chainId, kav10Address
   -> pqc-dkg-signer sign (detached proof)
   -> store proof in KA B / evidence bundle
-  -> POST /api/knowledge-assets/{name}/swm/share
-  -> POST /api/knowledge-assets/{name}/vm/publish (or publish-async + job poll)
+  -> pqc-dkg-signer bundle-publish (companion KA lifecycle through the proxy)
+       POST /api/knowledge-assets (create, finalize:false)
+       POST /api/knowledge-assets/{name}/wm/write
+       POST /api/knowledge-assets/{name}/wm/finalize
+       POST /api/knowledge-assets/{name}/swm/share
+       POST /api/knowledge-assets/{name}/vm/publish (or publish-async + job poll)
 ```
+
+`bundle-publish` verifies the bundle before the first network call and uses the
+local proxy for hybrid TLS and DKG bearer auth. It has been exercised against a
+mock DKG V10 HTTP server; a live node run is still required.
 
 The proxy forwards these calls and the DKG bearer token. It does not reorder the
 lifecycle and does not sign assets.
