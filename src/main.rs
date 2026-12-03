@@ -235,12 +235,21 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(contains_check(
         &dir.join("src/error.rs"),
         "proxy.fail-closed-code",
-        &["PQC_HANDSHAKE_REQUIRED", "UPSTREAM_CERT_PIN_MISMATCH"],
+        &[
+            "PQC_HANDSHAKE_REQUIRED",
+            "UPSTREAM_CERT_PIN_MISMATCH",
+            "PQC_CERTIFICATE_REQUIRED",
+        ],
     ));
     checks.push(contains_check(
         &dir.join("src/upstream.rs"),
         "proxy.spki-pin",
         &["upstream_spki_sha256", "subject_pki"],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/upstream.rs"),
+        "proxy.pqc-cert-policy",
+        &["require_pqc_cert", "is_ml_dsa_oid"],
     ));
     checks.push(file_check(
         &dir.join("tests/tls_policy.rs"),
