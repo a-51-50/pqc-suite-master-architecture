@@ -97,7 +97,7 @@ test in this repository; `NEXT` means required before production.
 | Graceful shutdown with 30 s drain | PASS (inspection) |
 | Negotiated group checked | PASS (integration) |
 | Rustls fallback CVE pin | PASS (dependency) |
-| Upstream certificate failure mapping | NEXT |
+| Upstream certificate failure mapping | PASS (`UPSTREAM_CERT_INVALID`) |
 | SSE pass-through + marker/metric | PASS (timing/backpressure soak NEXT) |
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | NEXT |
