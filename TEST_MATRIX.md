@@ -129,8 +129,9 @@ test in this repository; `NEXT` means required before production.
 | `KnowledgeAssetCreated` event replay | PASS (mock `eth_getLogs`) |
 | Evidence report (printable HTML, escaped) | PASS (signed PDF/RFC 3161 NEXT) |
 | Portable evidence pack + manifest hashes | PASS |
-| RFC 3161 timestamp request + reply binding | PASS (CMS token signature external) |
+| RFC 3161 timestamp request + reply binding | PASS (optional OpenSSL CMS verification) |
 | OpenSSL `ts` request/token interoperability | PASS (skipped when OpenSSL absent) |
+| OpenSSL CMS token + TSA chain verification helper | PASS |
 | Evidence pack timestamp binding to exact bundle bytes | PASS |
 | Full evidence pack manifest/path/hash verification | PASS |
 

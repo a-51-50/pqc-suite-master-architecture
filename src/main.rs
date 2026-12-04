@@ -335,6 +335,7 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &[
             "build_timestamp_request",
             "verify_timestamp_reply",
+            "verify_timestamp_with_openssl",
             "TIMESTAMP_REPLY_CONTENT_TYPE",
         ],
     ));

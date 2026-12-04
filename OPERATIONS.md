@@ -78,6 +78,7 @@ cargo run -- bundle-timestamp --bundle .\bundle.json `
   --tsa-url https://<tsa> --out .\bundle.tsr
 cargo run -- bundle-timestamp-verify --bundle .\bundle.json `
   --tsr .\bundle.tsr --meta .\bundle.tsr.json
+# Add --tsa-ca .\tsa-ca.pem for full OpenSSL CMS/TSA chain verification.
 
 # 4b. Pack artifacts, report and timestamp for archival.
 cargo run -- bundle-pack --bundle .\bundle.json --trust .\trust.json `
