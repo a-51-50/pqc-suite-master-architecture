@@ -44,6 +44,7 @@ test in this repository; `NEXT` means required before production.
 | Evidence-bundle data/trust tamper fails | PASS |
 | Companion DKG quads generated | PASS |
 | Mock DKG lifecycle publish through proxy | PASS |
+| Async publisher job polling | PASS (mock) |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
 | ACVP/cross-implementation vectors | NEXT |
 | Fuzz canonicalization/proof parsing | NEXT |
