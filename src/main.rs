@@ -334,6 +334,8 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &[
             "write_evidence_pack",
             "verify_evidence_pack",
+            "sign_manifest",
+            "verify_manifest_signature",
             "safe_pack_name",
             "validate_timestamp",
         ],

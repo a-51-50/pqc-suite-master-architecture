@@ -82,10 +82,11 @@ cargo run -- bundle-timestamp-verify --bundle .\bundle.json `
 
 # 4b. Pack artifacts, report and timestamp for archival.
 cargo run -- bundle-pack --bundle .\bundle.json --trust .\trust.json `
-  --tsr .\bundle.tsr --out-dir .\evidence-pack
+  --tsr .\bundle.tsr --key .\keys\author-2026.bin --out-dir .\evidence-pack
 
-# 4c. Verify the received pack against its manifest.
-cargo run -- bundle-pack-verify --dir .\evidence-pack --trust .\trust.json
+# 4c. Verify the received pack against its manifest and signature.
+cargo run -- bundle-pack-verify --dir .\evidence-pack --trust .\trust.json `
+  --require-manifest-signature
 
 # 5. Publish the companion KA. Use --stage-only when SWM staging is the boundary.
 cargo run -- bundle-publish --bundle .\bundle.json --trust .\trust.json `

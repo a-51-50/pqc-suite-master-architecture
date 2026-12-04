@@ -137,6 +137,7 @@ test in this repository; `NEXT` means required before production.
 | TSA redirect, URL credential and reply-size rejection | PASS |
 | Evidence pack timestamp binding to exact bundle bytes | PASS |
 | Full evidence pack manifest/path/hash verification | PASS |
+| Detached PQC manifest signature + key binding | PASS |
 
 ## 5. Acceptance criteria for v0.1
 

@@ -33,13 +33,15 @@ and TSA chain validation.
   derived artifacts, printable report, optional trust snapshot, optional
   timestamp and a SHA-256 manifest. When `--tsr` is supplied, the timestamp is
   validated against the exact bundle bytes before any pack file is written.
-- The manifest is an integrity aid, not a signature. It records the canonical
-  bundle hash, raw bundle-file hash, verification verdict, timestamp summary and
-  every file hash.
+- The manifest is an integrity aid. With `--key`, the signer also writes
+  `manifest.sig.json`, a detached PQC signature over the exact manifest bytes
+  under a dedicated pack-manifest context. It records the key ID, profile,
+  public key, manifest hash and signature; the signing key must match the
+  bundle proof key.
 - `bundle-pack-verify` checks manifest shape, path safety (no absolute paths,
   separators, `..`, symlinks or duplicates), file sizes and SHA-256 values, the
-  canonical bundle hash, the bundle proof/trust policy and the timestamp
-  binding. File hashes are streamed.
+  canonical bundle hash, the bundle proof/trust policy, the timestamp binding
+  and any detached manifest signature. File hashes are streamed.
 - Passphrase rotation (`key-rekey`) re-encrypts the same key under a new
   passphrase. It refuses the same normalized source/destination, an unchanged
   or empty passphrase, and a wrong old passphrase; it reloads the new file and
@@ -52,8 +54,9 @@ and TSA chain validation.
 - TSA availability and clock quality are operational dependencies. A TSA
   outage does not invalidate existing proofs, only the ability to add a new
   timestamp.
-- The pack manifest cannot prove authorship by itself. The bundle proof, wallet
-  binding and timestamp token remain authoritative.
+- The pack manifest cannot prove authorship by itself. Without `--key` it is an
+  integrity aid; with `--key` it binds the pack to the bundle proof key. The
+  bundle proof, wallet binding and timestamp token remain authoritative.
 - Passphrase rotation does not rotate the key. A compromised key still requires
   the wallet-signed revocation and binding-rotation flow from ADR 0007.
 - HSM/OS keystore integration and FIPS validation remain outside this decision.
@@ -71,4 +74,4 @@ and TSA chain validation.
   absent.
 - A cargo-fuzz target exercises the DER/CMS/TSTInfo parser.
 - Pack tests cover manifest hashes, raw bundle bytes, timestamp binding, tampered
-  files, unsafe paths and duplicate names.
+  files, unsafe paths, duplicate names and detached manifest signatures.
