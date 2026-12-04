@@ -64,7 +64,7 @@ test in this repository; `NEXT` means required before production.
 | Merkle order/duplicate invariance | PASS |
 | uint256 / reservedKaId boundaries | PASS |
 | NIST ACVP ML-DSA-65 vectors | PASS (keyGen, det+random sigGen, sigVer) |
-| SLH-DSA ACVP vectors | NEXT |
+| SLH-DSA ACVP keyGen + sigVer | PASS (feature-gated; sigGen omitted for cost) |
 | Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
 | liboqs/PQClean cross-check | NEXT |
 | Full fuzz harness (cargo-fuzz) | NEXT |
