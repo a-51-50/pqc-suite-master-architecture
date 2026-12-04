@@ -82,7 +82,10 @@ test in this repository; `NEXT` means required before production.
 | Legacy mode allows X25519 + warning header | PASS |
 | Health reports strict mode and group | PASS |
 | Client token enforced | PASS |
+| mTLS client certificate accepted | PASS (private CA) |
+| Anonymous mTLS client rejected | PASS |
 | Global rate limit returns 429 + metric | PASS (token bucket) |
+| Per-client rate limit returns 429 + metric | PASS (fingerprint/IP bucket) |
 | POST body forwarded to a lifecycle route | PASS |
 | Upstream 409 status/body preserved | PASS |
 | Non-`/api` paths rejected | PASS |

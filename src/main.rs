@@ -335,6 +335,7 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
             "PQC_CERTIFICATE_REQUIRED",
             "UPSTREAM_CERT_INVALID",
             "RATE_LIMITED",
+            "CLIENT_RATE_LIMITED",
         ],
     ));
     checks.push(contains_check(
@@ -366,7 +367,21 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
             "duration_ms_total",
             "sse_streams_total",
             "x-pqc-stream",
+            "client_rate_limited_total",
         ],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/mtls.rs"),
+        "proxy.mtls-listener",
+        &[
+            "WebPkiClientVerifier",
+            "ClientIdentity",
+            "build_server_config",
+        ],
+    ));
+    checks.push(file_check(
+        &dir.join("tests/mtls_policy.rs"),
+        "proxy.mtls-tests",
     ));
     checks.push(contains_check(
         &dir.join("src/lib.rs"),
