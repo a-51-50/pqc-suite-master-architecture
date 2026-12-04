@@ -253,6 +253,8 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "eth_chainId",
             "getMerkleRoots",
             "ownerOf",
+            "eth_getLogs",
+            "KnowledgeAssetCreated",
             "DKGKnowledgeAssets",
         ],
     ));

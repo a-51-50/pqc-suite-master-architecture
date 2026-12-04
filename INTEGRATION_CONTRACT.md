@@ -156,9 +156,9 @@ the KA's `assertionGraph`, fetches SWM quads and reads the seal signature from
 
 Still open on the independent-verifier track:
 
-- live validation against a funded testnet deployment (the on-chain reader is
-  currently covered by a mock JSON-RPC test), and a full `KnowledgeAssetCreated`
-  event/UAL replay;
+- live validation against a funded testnet deployment; the root/owner reader and
+  `KnowledgeAssetCreated` event replay are currently covered by mock JSON-RPC
+  tests;
 - full XSD value-space canonicalization for arbitrary non-store-canonical terms;
 - private-subtree reconstruction (private roots must currently be supplied).
 
