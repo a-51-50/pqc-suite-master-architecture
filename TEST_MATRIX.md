@@ -31,6 +31,7 @@ test in this repository; `NEXT` means required before production.
 | Missing trust store fails closed | PASS |
 | Explicit integrity-only mode works | PASS |
 | Encrypted key file round-trip | PASS |
+| Key file permissions | PASS (Unix 0600; Windows inherits ACL) |
 | Wrong passphrase fails | PASS |
 | Key-file tamper fails | PASS |
 | Canonical bytes change with metadata | PASS |
@@ -90,6 +91,7 @@ test in this repository; `NEXT` means required before production.
 | ML-DSA OID matcher | PASS (unit) |
 | Explicit loopback plaintext dev upstream | PASS |
 | TLS resumption/0-RTT disabled in code | PASS (inspection) |
+| Graceful shutdown with 30 s drain | PASS (inspection) |
 | Negotiated group checked | PASS (integration) |
 | Rustls fallback CVE pin | PASS (dependency) |
 | Upstream certificate failure mapping | NEXT |

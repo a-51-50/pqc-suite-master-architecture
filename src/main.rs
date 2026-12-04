@@ -263,6 +263,11 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         "signer.evidence-report",
         &["render_evidence_report", "escape", "<details>"],
     ));
+    checks.push(contains_check(
+        &dir.join("src/keyfile.rs"),
+        "signer.key-file-permissions",
+        &["restrict_permissions", "0o600"],
+    ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(&dir.join("SECURITY.md"), "signer.security"));
     checks.push(file_check(
@@ -336,6 +341,11 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
             "sse_streams_total",
             "x-pqc-stream",
         ],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/lib.rs"),
+        "proxy.graceful-shutdown",
+        &["with_graceful_shutdown", "SHUTDOWN_DRAIN_TIMEOUT"],
     ));
     checks.push(file_check(
         &dir.join("tests/tls_policy.rs"),
