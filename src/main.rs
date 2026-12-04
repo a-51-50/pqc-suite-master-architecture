@@ -313,7 +313,12 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(contains_check(
         &dir.join("src/pack.rs"),
         "signer.evidence-pack",
-        &["write_evidence_pack", "manifest.json", "PACK_TYPE"],
+        &[
+            "write_evidence_pack",
+            "manifest.json",
+            "PACK_TYPE",
+            "validate_timestamp",
+        ],
     ));
     checks.push(contains_check(
         &dir.join("src/timestamp.rs"),

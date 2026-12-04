@@ -79,6 +79,10 @@ cargo run -- bundle-timestamp --bundle .\bundle.json `
 cargo run -- bundle-timestamp-verify --bundle .\bundle.json `
   --tsr .\bundle.tsr --meta .\bundle.tsr.json
 
+# 4b. Pack artifacts, report and timestamp for archival.
+cargo run -- bundle-pack --bundle .\bundle.json --trust .\trust.json `
+  --tsr .\bundle.tsr --out-dir .\evidence-pack
+
 # 5. Publish the companion KA. Use --stage-only when SWM staging is the boundary.
 cargo run -- bundle-publish --bundle .\bundle.json --trust .\trust.json `
   --context-graph "<cg>" --proxy http://127.0.0.1:8900 --stage-only
