@@ -105,7 +105,9 @@ test in this repository; `NEXT` means required before production.
 | Negotiated group checked | PASS (integration) |
 | Rustls fallback CVE pin | PASS (dependency) |
 | Upstream certificate failure mapping | PASS (`UPSTREAM_CERT_INVALID`) |
-| SSE pass-through + marker/metric | PASS (timing/backpressure soak NEXT) |
+| SSE pass-through + marker/metric | PASS |
+| SSE streaming timing without EOF buffering | PASS (mock slow SSE) |
+| SSE sustained backpressure soak | NEXT |
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | PASS (202 + job status via proxy) |
 | Live DKG V10 integration | NEXT |
@@ -129,7 +131,7 @@ test in this repository; `NEXT` means required before production.
 | Online SWM fetch through DKG API | PASS (mock); live mock chain needs authority re-registration |
 | On-chain KAv10 root / NFT owner check | PASS (mock JSON-RPC); live funded testnet NEXT |
 | `KnowledgeAssetCreated` event replay | PASS (mock `eth_getLogs`) |
-| Evidence report (printable HTML, escaped) | PASS (signed PDF/RFC 3161 NEXT) |
+| Evidence report (printable HTML, escaped) | PASS (signed PDF NEXT; RFC 3161 PASS) |
 | Portable evidence pack + manifest hashes | PASS |
 | RFC 3161 timestamp request + reply binding | PASS (optional OpenSSL CMS verification) |
 | OpenSSL `ts` request/token interoperability | PASS (skipped when OpenSSL absent) |
