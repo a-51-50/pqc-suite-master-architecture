@@ -96,7 +96,7 @@ test in this repository; `NEXT` means required before production.
 | DKG async job round-trip | NEXT |
 | Live DKG V10 integration | NEXT |
 | Load/soak test | NEXT |
-| Audit log + metrics assertions | NEXT |
+| Audit log + metrics assertions | PASS (optional audit; status/duration/byte counters) |
 
 ## 4. Cross-project / end-to-end
 

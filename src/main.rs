@@ -319,6 +319,11 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
         "proxy.http2-upstream",
         &["http2::handshake", "x-pqc-http"],
     ));
+    checks.push(contains_check(
+        &dir.join("src/proxy.rs"),
+        "proxy.audit-metrics",
+        &["audit_log", "responses_2xx_total", "duration_ms_total"],
+    ));
     checks.push(file_check(
         &dir.join("tests/tls_policy.rs"),
         "proxy.tls-tests",
