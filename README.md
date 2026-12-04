@@ -74,6 +74,9 @@ This separation is checked by `separation.signer-no-proxy` and
   generated ML-DSA-65 certificate and key.
 - Key binding, rotation, revocation, expiry and replay context in the proof.
 - Detached proof placement compatible with DKG V10 without a hard fork.
+- Detached RFC 3161 timestamps over exact bundle bytes, with optional OpenSSL
+  CMS/TSA-chain verification, and portable evidence packs with SHA-256 manifests
+  and end-to-end pack verification.
 - Companion KA create/write/finalize/share validated against a local DKG V10
   node and queried back from SWM; VM mint awaits a funded EVM testnet node.
 
@@ -82,6 +85,8 @@ This separation is checked by `separation.signer-no-proxy` and
 - On-chain PQC wallet signatures and NFT ownership (still secp256k1).
 - DKG node-to-node libp2p transport.
 - Encryption of data at rest.
+- HSM/OS keystore integration; the signer uses an encrypted key file with
+  passphrase rotation.
 - A new MCP tool surface; use `@origintrail-official/dkg-mcp`.
 - FIPS 140-3 module validation. The Rust crates implement FIPS 204/205
   algorithms; they are not a validated module.

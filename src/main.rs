@@ -151,6 +151,10 @@ fn check_master_docs(master: &Path, checks: &mut Vec<Check>) {
         ("master.test-matrix", "TEST_MATRIX.md"),
         ("master.operations", "OPERATIONS.md"),
         ("master.decisions", "DECISIONS/0002-dkg-native-pqc-seal.md"),
+        (
+            "master.decision-timestamps",
+            "DECISIONS/0008-rfc3161-timestamps-and-evidence-packs.md",
+        ),
         ("master.license-apache", "LICENSE-APACHE"),
         ("master.license-mit", "LICENSE-MIT"),
         ("master.security", "SECURITY.md"),
