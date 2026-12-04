@@ -100,7 +100,7 @@ test in this repository; `NEXT` means required before production.
 | Upstream certificate failure mapping | PASS (`UPSTREAM_CERT_INVALID`) |
 | SSE pass-through + marker/metric | PASS (timing/backpressure soak NEXT) |
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
-| DKG async job round-trip | NEXT |
+| DKG async job round-trip | PASS (202 + job status via proxy) |
 | Live DKG V10 integration | NEXT |
 | Load/soak test | PASS (32 concurrent smoke; long soak NEXT) |
 | Audit log + metrics assertions | PASS (optional audit; status/duration/byte counters) |
