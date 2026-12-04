@@ -53,8 +53,10 @@ file still trusts the sender's configuration.
   intentional: the bundle stays self-contained, and the KA is discoverable.
 - DKG lookup does not yet verify the DKG Merkle root or the on-chain EIP-712
   attestation. That independent verifier remains a separate P0 task.
-- Key rotation is a new binding plus a signed revocation; a one-shot rotate
-  command is still future work.
+- Key rotation is a new binding plus a signed revocation. `key-binding-rotate-plan`
+  emits both unsigned artifacts and their wallet typed data; after the author
+  signs them, `key-binding-rotate-apply` verifies both and updates the trust
+  cache atomically.
 
 ## Validation
 

@@ -63,7 +63,7 @@ test in this repository; `NEXT` means required before production.
 | ACVP/cross-implementation vectors | NEXT |
 | Fuzz canonicalization/proof parsing | NEXT |
 | HSM/OS keystore integration | NEXT |
-| One-shot key rotation command | NEXT (new binding + signed revocation exist) |
+| Key rotation plan + atomic apply | PASS (wallet signatures still external) |
 
 ## 3. `pqc-tls-proxy-connector`
 

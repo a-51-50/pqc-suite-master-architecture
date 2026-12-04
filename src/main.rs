@@ -227,6 +227,7 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "EIP712_DOMAIN_NAME",
             "verify_wallet_signature",
             "PqcKeyRevocation",
+            "rotation_plan",
             "ethers",
         ],
     ));
