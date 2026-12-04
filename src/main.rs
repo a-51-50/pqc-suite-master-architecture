@@ -257,6 +257,11 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
         "proxy.pqc-cert-policy",
         &["require_pqc_cert", "is_ml_dsa_oid"],
     ));
+    checks.push(contains_check(
+        &dir.join("src/upstream.rs"),
+        "proxy.plaintext-dev",
+        &["PLAINTEXT_DEV", "allow_plaintext_upstream"],
+    ));
     checks.push(file_check(
         &dir.join("tests/tls_policy.rs"),
         "proxy.tls-tests",
