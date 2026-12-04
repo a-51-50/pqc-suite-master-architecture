@@ -105,14 +105,14 @@ test in this repository; `NEXT` means required before production.
 | Companion KA create/write/finalize/share | PASS (mock + live local node) |
 | Companion KA SWM fetch | PASS (live local node) |
 | Companion KA VM publish | BLOCKED by local mock-chain publisher signer; NEXT on funded EVM testnet |
-| On-chain companion root check | NEXT |
+| On-chain companion root check | PASS (mock JSON-RPC; live NEXT) |
 | Author-wallet key-binding attestation | PASS (artifact + mock + live DKG fetch) |
 | Revocation lookup at verification time | PASS (mock + live DKG fetch) |
 | Live DKG key-binding publish/fetch | PASS (local V10 SWM: 8-quad binding, 6-quad revocation) |
 | Bundle verification against DKG binding | PASS (live local node) |
 | Independent DKG root + author attestation verifier | PASS (live KA, 8 quads) |
 | Online SWM fetch through DKG API | PASS (mock); live mock chain needs authority re-registration |
-| On-chain KAv10 root / NFT owner check | NEXT |
+| On-chain KAv10 root / NFT owner check | PASS (mock JSON-RPC); live funded testnet NEXT |
 | Evidence bundle PDF/certificate packaging | NEXT |
 
 ## 5. Acceptance criteria for v0.1

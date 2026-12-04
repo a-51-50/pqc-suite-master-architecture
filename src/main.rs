@@ -242,6 +242,16 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "DKG_NO_PRIVATE_DATA_V10",
         ],
     ));
+    checks.push(contains_check(
+        &dir.join("src/onchain.rs"),
+        "signer.onchain-verifier",
+        &[
+            "eth_chainId",
+            "getMerkleRoots",
+            "ownerOf",
+            "DKGKnowledgeAssets",
+        ],
+    ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(
         &dir.join("examples/seal.json"),

@@ -151,10 +151,14 @@ author from the compact `(r, vs)` seal signature. `dkg-verify-online` resolves
 the KA's `assertionGraph`, fetches SWM quads and reads the seal signature from
 `_meta`.
 
+`dkg-verify-onchain` adds the EVM JSON-RPC cross-check: `eth_chainId`, the latest
+`DKGKnowledgeAssets.getMerkleRoots(kaId)` entry and `ownerOf(kaId)`.
+
 Still open on the independent-verifier track:
 
-- reading the on-chain `KnowledgeAssetsV10` root/event and NFT owner, and binding
-  the UAL/kaId to that on-chain state;
+- live validation against a funded testnet deployment (the on-chain reader is
+  currently covered by a mock JSON-RPC test), and a full `KnowledgeAssetCreated`
+  event/UAL replay;
 - full XSD value-space canonicalization for arbitrary non-store-canonical terms;
 - private-subtree reconstruction (private roots must currently be supplied).
 
