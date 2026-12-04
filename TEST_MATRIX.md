@@ -117,7 +117,7 @@ test in this repository; `NEXT` means required before production.
 | Online SWM fetch through DKG API | PASS (mock); live mock chain needs authority re-registration |
 | On-chain KAv10 root / NFT owner check | PASS (mock JSON-RPC); live funded testnet NEXT |
 | `KnowledgeAssetCreated` event replay | PASS (mock `eth_getLogs`) |
-| Evidence bundle PDF/certificate packaging | NEXT |
+| Evidence report (printable HTML, escaped) | PASS (signed PDF/RFC 3161 NEXT) |
 
 ## 5. Acceptance criteria for v0.1
 
