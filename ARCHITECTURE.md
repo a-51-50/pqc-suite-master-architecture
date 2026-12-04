@@ -90,6 +90,11 @@ Legacy mode (`--allow-legacy-tls`) is a bounded migration escape hatch. It adds
 X25519/P-256/P-384 and emits `X-PQC-Transport-Warning: LEGACY_ECC_ONLY` when a
 classical group is used.
 
+`--allow-plaintext-upstream` is a separate local-development mode for a DKG node
+that only exposes loopback HTTP. It is restricted to `127.0.0.1`/`localhost`/`::1`,
+cannot be combined with certificate pinning or `--require-pqc-cert`, and marks
+responses with `X-PQC-Transport: PLAINTEXT_DEV` plus a warning.
+
 Hybrid KEX protects confidentiality. Certificate authentication is still
 validated by the configured roots, but the proxy does not assert that the
 upstream certificate is PQC by default. A private ML-DSA CA can close that gap;

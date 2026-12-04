@@ -111,7 +111,10 @@ Agent / MCP
 
 `bundle-publish` verifies the bundle before the first network call and uses the
 local proxy for hybrid TLS and DKG bearer auth. It has been exercised against a
-mock DKG V10 HTTP server; a live node run is still required.
+local DKG V10 node through the proxy: create, write, finalize and share passed,
+and the six companion quads were queryable in SWM. That node's mock-chain
+publisher signer blocked the final VM mint, so the live run used `--stage-only`.
+A funded EVM testnet node is still required for the VM/on-chain step.
 
 The proxy forwards these calls and the DKG bearer token. It does not reorder the
 lifecycle and does not sign assets.

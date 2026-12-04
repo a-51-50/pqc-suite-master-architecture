@@ -74,6 +74,8 @@ This separation is checked by `separation.signer-no-proxy` and
   generated ML-DSA-65 certificate and key.
 - Key binding, rotation, revocation, expiry and replay context in the proof.
 - Detached proof placement compatible with DKG V10 without a hard fork.
+- Companion KA create/write/finalize/share validated against a local DKG V10
+  node and queried back from SWM; VM mint awaits a funded EVM testnet node.
 
 ## What is not covered
 
