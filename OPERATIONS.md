@@ -83,6 +83,9 @@ cargo run -- bundle-timestamp-verify --bundle .\bundle.json `
 cargo run -- bundle-pack --bundle .\bundle.json --trust .\trust.json `
   --tsr .\bundle.tsr --out-dir .\evidence-pack
 
+# 4c. Verify the received pack against its manifest.
+cargo run -- bundle-pack-verify --dir .\evidence-pack --trust .\trust.json
+
 # 5. Publish the companion KA. Use --stage-only when SWM staging is the boundary.
 cargo run -- bundle-publish --bundle .\bundle.json --trust .\trust.json `
   --context-graph "<cg>" --proxy http://127.0.0.1:8900 --stage-only

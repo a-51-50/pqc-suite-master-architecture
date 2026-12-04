@@ -132,6 +132,7 @@ test in this repository; `NEXT` means required before production.
 | RFC 3161 timestamp request + reply binding | PASS (CMS token signature external) |
 | OpenSSL `ts` request/token interoperability | PASS (skipped when OpenSSL absent) |
 | Evidence pack timestamp binding to exact bundle bytes | PASS |
+| Full evidence pack manifest/path/hash verification | PASS |
 
 ## 5. Acceptance criteria for v0.1
 
