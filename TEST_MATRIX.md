@@ -129,6 +129,7 @@ test in this repository; `NEXT` means required before production.
 | `KnowledgeAssetCreated` event replay | PASS (mock `eth_getLogs`) |
 | Evidence report (printable HTML, escaped) | PASS (signed PDF/RFC 3161 NEXT) |
 | Portable evidence pack + manifest hashes | PASS |
+| RFC 3161 timestamp request + reply binding | PASS (CMS token signature external) |
 
 ## 5. Acceptance criteria for v0.1
 

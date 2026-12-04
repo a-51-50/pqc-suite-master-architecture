@@ -316,6 +316,20 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &["write_evidence_pack", "manifest.json", "PACK_TYPE"],
     ));
     checks.push(contains_check(
+        &dir.join("src/timestamp.rs"),
+        "signer.rfc3161-timestamp",
+        &[
+            "build_timestamp_request",
+            "verify_timestamp_reply",
+            "TIMESTAMP_REPLY_CONTENT_TYPE",
+        ],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/http_client.rs"),
+        "signer.public-https-client",
+        &["build_public_https_client"],
+    ));
+    checks.push(contains_check(
         &dir.join("src/keyfile.rs"),
         "signer.key-file-permissions",
         &["restrict_permissions", "0o600"],

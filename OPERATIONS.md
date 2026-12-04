@@ -73,6 +73,12 @@ cargo run -- bundle-create --seal .\seal.json --proof .\proof.json `
 cargo run -- bundle-report --bundle .\bundle.json --trust .\trust.json `
   --out .\evidence-report.html
 
+# 4a. Anchor the exact bundle bytes with an RFC 3161 timestamp.
+cargo run -- bundle-timestamp --bundle .\bundle.json `
+  --tsa-url https://<tsa> --out .\bundle.tsr
+cargo run -- bundle-timestamp-verify --bundle .\bundle.json `
+  --tsr .\bundle.tsr --meta .\bundle.tsr.json
+
 # 5. Publish the companion KA. Use --stage-only when SWM staging is the boundary.
 cargo run -- bundle-publish --bundle .\bundle.json --trust .\trust.json `
   --context-graph "<cg>" --proxy http://127.0.0.1:8900 --stage-only
