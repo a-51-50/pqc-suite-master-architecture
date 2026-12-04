@@ -226,6 +226,10 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         "signer.cross-impl-tests",
     ));
     checks.push(file_check(
+        &dir.join("tests/cross_impl_pqclean.rs"),
+        "signer.pqclean-tests",
+    ));
+    checks.push(file_check(
         &dir.join("tests/acvp_slh_dsa.rs"),
         "signer.slh-acvp-tests",
     ));

@@ -66,7 +66,7 @@ test in this repository; `NEXT` means required before production.
 | NIST ACVP ML-DSA-65 vectors | PASS (keyGen, det+random sigGen, sigVer) |
 | SLH-DSA ACVP keyGen + sigVer | PASS (feature-gated; sigGen omitted for cost) |
 | Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
-| liboqs/PQClean cross-check | NEXT |
+| PQClean C cross-check | PASS (both signature directions) |
 | Full fuzz harness (cargo-fuzz) | NEXT |
 | HSM/OS keystore integration | NEXT |
 | Key rotation plan + atomic apply | PASS (wallet signatures still external) |
