@@ -128,6 +128,7 @@ test in this repository; `NEXT` means required before production.
 | On-chain KAv10 root / NFT owner check | PASS (mock JSON-RPC); live funded testnet NEXT |
 | `KnowledgeAssetCreated` event replay | PASS (mock `eth_getLogs`) |
 | Evidence report (printable HTML, escaped) | PASS (signed PDF/RFC 3161 NEXT) |
+| Portable evidence pack + manifest hashes | PASS |
 
 ## 5. Acceptance criteria for v0.1
 

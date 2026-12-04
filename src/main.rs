@@ -311,6 +311,11 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &["render_evidence_report", "escape", "<details>"],
     ));
     checks.push(contains_check(
+        &dir.join("src/pack.rs"),
+        "signer.evidence-pack",
+        &["write_evidence_pack", "manifest.json", "PACK_TYPE"],
+    ));
+    checks.push(contains_check(
         &dir.join("src/keyfile.rs"),
         "signer.key-file-permissions",
         &["restrict_permissions", "0o600"],
