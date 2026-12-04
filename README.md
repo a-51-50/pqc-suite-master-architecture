@@ -11,8 +11,8 @@ projects live in sibling folders and are intentionally independent:
 | `pqc-tls-proxy-connector` | `../SPEC pqc-tls-proxy-connector — Fail-Closed Hibridni TLS 1.3 & DKG Konektor` | Fail-closed hybrid TLS 1.3 reverse proxy |
 
 The original handoff markdown files are retained as historical inputs. The new
-`ARCHITECTURE.md`, `THREAT_MODEL.md`, `INTEGRATION_CONTRACT.md`, `TEST_MATRIX.md`
-and `DECISIONS/` documents are the normative contract.
+`ARCHITECTURE.md`, `THREAT_MODEL.md`, `INTEGRATION_CONTRACT.md`, `TEST_MATRIX.md`,
+`OPERATIONS.md` and `DECISIONS/` documents are the normative contract.
 
 ## Why the original handoff needed correction
 

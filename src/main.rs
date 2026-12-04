@@ -149,6 +149,7 @@ fn check_master_docs(master: &Path, checks: &mut Vec<Check>) {
         ("master.threat-model", "THREAT_MODEL.md"),
         ("master.integration", "INTEGRATION_CONTRACT.md"),
         ("master.test-matrix", "TEST_MATRIX.md"),
+        ("master.operations", "OPERATIONS.md"),
         ("master.decisions", "DECISIONS/0002-dkg-native-pqc-seal.md"),
         ("master.license-apache", "LICENSE-APACHE"),
         ("master.license-mit", "LICENSE-MIT"),
