@@ -243,6 +243,15 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &dir.join("tests/mtls_client.rs"),
         "signer.mtls-tests",
     ));
+    checks.push(contains_check(
+        &dir.join("tests/openssl_tsa.rs"),
+        "signer.openssl-tsa-tests",
+        &[
+            "build_timestamp_request",
+            "verify_timestamp_reply",
+            "tsa.pem",
+        ],
+    ));
     checks.push(file_check(
         &dir.join("tests/cross_impl_mldsa.rs"),
         "signer.cross-impl-tests",
