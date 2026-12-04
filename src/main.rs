@@ -150,6 +150,9 @@ fn check_master_docs(master: &Path, checks: &mut Vec<Check>) {
         ("master.integration", "INTEGRATION_CONTRACT.md"),
         ("master.test-matrix", "TEST_MATRIX.md"),
         ("master.decisions", "DECISIONS/0002-dkg-native-pqc-seal.md"),
+        ("master.license-apache", "LICENSE-APACHE"),
+        ("master.license-mit", "LICENSE-MIT"),
+        ("master.security", "SECURITY.md"),
     ] {
         if master.join(relative).is_file() {
             checks.push(pass(name, format!("{relative} exists")));
@@ -253,6 +256,12 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         ],
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
+    checks.push(file_check(&dir.join("SECURITY.md"), "signer.security"));
+    checks.push(file_check(
+        &dir.join("LICENSE-APACHE"),
+        "signer.license-apache",
+    ));
+    checks.push(file_check(&dir.join("LICENSE-MIT"), "signer.license-mit"));
     checks.push(file_check(
         &dir.join("examples/seal.json"),
         "signer.seal-example",
@@ -308,6 +317,12 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
         "proxy.tls-tests",
     ));
     checks.push(file_check(&dir.join("README.md"), "proxy.readme"));
+    checks.push(file_check(&dir.join("SECURITY.md"), "proxy.security"));
+    checks.push(file_check(
+        &dir.join("LICENSE-APACHE"),
+        "proxy.license-apache",
+    ));
+    checks.push(file_check(&dir.join("LICENSE-MIT"), "proxy.license-mit"));
     checks.push(file_check(
         &dir.join("config.example.toml"),
         "proxy.config-example",
