@@ -63,3 +63,7 @@ file still trusts the sender's configuration.
 - Tests cover wallet-signature recovery, wrong-author rejection, high-S
   rejection, tamper rejection, signed revocation, DKG binding/revocation fetch
   (mock transport), embedded-binding verification and snapshot mismatch.
+- Live local DKG V10 SWM validation: an 8-quad binding KA and a 6-quad
+  revocation KA were published and fetched back by key ID; `bundle-verify-online`
+  passed with the DKG-fetched binding, and a revocation dated after the proof
+  preserved historical validity.
