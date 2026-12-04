@@ -95,7 +95,7 @@ test in this repository; `NEXT` means required before production.
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | NEXT |
 | Live DKG V10 integration | NEXT |
-| Load/soak test | NEXT |
+| Load/soak test | PASS (32 concurrent smoke; long soak NEXT) |
 | Audit log + metrics assertions | PASS (optional audit; status/duration/byte counters) |
 
 ## 4. Cross-project / end-to-end
