@@ -65,7 +65,8 @@ test in this repository; `NEXT` means required before production.
 | uint256 / reservedKaId boundaries | PASS |
 | NIST ACVP ML-DSA-65 vectors | PASS (keyGen, det+random sigGen, sigVer) |
 | SLH-DSA ACVP vectors | NEXT |
-| Cross-implementation vectors (liboqs/etc.) | NEXT |
+| Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
+| liboqs/PQClean cross-check | NEXT |
 | Full fuzz harness (cargo-fuzz) | NEXT |
 | HSM/OS keystore integration | NEXT |
 | Key rotation plan + atomic apply | PASS (wallet signatures still external) |

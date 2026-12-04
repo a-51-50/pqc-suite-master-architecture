@@ -221,6 +221,10 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         "signer.acvp-fixture",
     ));
     checks.push(file_check(
+        &dir.join("tests/cross_impl_mldsa.rs"),
+        "signer.cross-impl-tests",
+    ));
+    checks.push(file_check(
         &dir.join("src/bundle.rs"),
         "signer.evidence-bundle",
     ));
