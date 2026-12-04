@@ -45,11 +45,19 @@ test in this repository; `NEXT` means required before production.
 | Companion DKG quads generated | PASS |
 | Mock DKG lifecycle publish through proxy | PASS |
 | Async publisher job polling | PASS (mock) |
+| Wallet-signed EIP-712 key binding | PASS |
+| EIP-712 digest matches ethers v6 vector | PASS |
+| Binding signature/author/tamper rejection | PASS |
+| Signed revocation and historical validity | PASS |
+| DKG binding + revocation fetch | PASS (mock; live fetch NEXT) |
+| Bundle embeds and verifies key binding | PASS |
+| Binding/trust snapshot mismatch fails | PASS |
+| Key-binding publish plan through proxy | PASS (mock) |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
 | ACVP/cross-implementation vectors | NEXT |
 | Fuzz canonicalization/proof parsing | NEXT |
 | HSM/OS keystore integration | NEXT |
-| Key rotation CLI | NEXT |
+| One-shot key rotation command | NEXT (new binding + signed revocation exist) |
 
 ## 3. `pqc-tls-proxy-connector`
 
@@ -92,8 +100,9 @@ test in this repository; `NEXT` means required before production.
 | Companion KA SWM fetch | PASS (live local node) |
 | Companion KA VM publish | BLOCKED by local mock-chain publisher signer; NEXT on funded EVM testnet |
 | On-chain companion root check | NEXT |
-| Author-wallet key-binding attestation | NEXT |
-| Revocation lookup at verification time | NEXT |
+| Author-wallet key-binding attestation | PASS (artifact + mock lookup; live DKG fetch NEXT) |
+| Revocation lookup at verification time | PASS (mock; live DKG fetch NEXT) |
+| Live DKG key-binding publish/fetch | NEXT |
 | On-chain root cross-check | NEXT |
 | Evidence bundle PDF/certificate packaging | NEXT |
 

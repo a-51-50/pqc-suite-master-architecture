@@ -193,6 +193,9 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "CompanionPlan",
             "publish_bundle",
             "publish_async",
+            "PqcKeyBinding",
+            "PqcKeyRevocation",
+            "fetch_key_binding",
         ],
     ));
     checks.push(contains_check(
@@ -211,6 +214,21 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(file_check(
         &dir.join("src/dkg.rs"),
         "signer.companion-publisher",
+    ));
+    checks.push(contains_check(
+        &dir.join("src/binding.rs"),
+        "signer.wallet-key-binding",
+        &[
+            "EIP712_DOMAIN_NAME",
+            "verify_wallet_signature",
+            "PqcKeyRevocation",
+            "ethers",
+        ],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/remote.rs"),
+        "signer.dkg-binding-lookup",
+        &["fetch_key_binding", "pqcKeyRevocation", "_shared_memory"],
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(
