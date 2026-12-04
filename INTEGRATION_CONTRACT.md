@@ -93,6 +93,10 @@ and protocol changes. Do not assume it exists today.
 ## 4. End-to-end sequence
 
 ```text
+Author wallet
+  -> key-binding-create -> eth_signTypedData_v4 -> key-binding-sign
+  -> key-binding-publish (wallet-signed binding KA, SWM at minimum)
+
 Agent / MCP
   -> POST /api/knowledge-assets
   -> POST /api/knowledge-assets/{name}/wm/write
@@ -100,7 +104,8 @@ Agent / MCP
        <- merkleRoot, eip712Digest, authorAddress, reservedKaId,
           schemeVersion, chainId, kav10Address
   -> pqc-dkg-signer sign (detached proof)
-  -> store proof in KA B / evidence bundle
+  -> store proof in KA B / evidence bundle (embed the wallet binding)
+  -> pqc-dkg-signer bundle-verify-online (fetch binding from DKG)
   -> pqc-dkg-signer bundle-publish (companion KA lifecycle through the proxy)
        POST /api/knowledge-assets (create, finalize:false)
        POST /api/knowledge-assets/{name}/wm/write
@@ -128,14 +133,94 @@ lifecycle and does not sign assets.
    `merkleRoot`/`eip712Digest`.
 4. Check the PQC attestation's profile is allowlisted.
 5. Check `keyId == H(profile || 0x00 || publicKey)`.
-6. Resolve the key binding: author + key ID + profile + public key; check
-   revocation and validity window.
+6. Resolve the authoritative key binding: fetch the wallet-signed
+   `DkgPqcKeyBinding` (or key-revocation) from the DKG shared-memory graph, or
+   from a trust cache pinned to the same binding hash. Check author + key ID +
+   profile + public key; check the validity window against `proof.created` and
+   the revocation effective time.
 7. Verify the ML-DSA-65 (or SLH-DSA-128s) signature over the canonical envelope.
 8. Check created/expires and clock skew; reject future/expired proofs.
 9. Require all checks to pass. Integrity-only mode requires an explicit
    `--allow-unbound` flag and must not be used for evidence.
 
 ## 6. Key binding contract
+
+### 6.1 Authoritative artifact — `DkgPqcKeyBinding`
+
+The DKG author wallet signs an EIP-712 payload. The full signed JSON is embedded
+in one RDF literal so verification reconstructs the exact signed bytes.
+
+```json
+{
+  "type": "DkgPqcKeyBinding",
+  "version": 1,
+  "authorAddress": "0xaaaa...aaaa",
+  "keyId": "sha256:...",
+  "profile": "ml-dsa-65",
+  "publicKey": "<base64url-no-pad>",
+  "validFrom": "2026-01-01T00:00:00Z",
+  "validUntil": "2030-01-01T00:00:00Z",
+  "revocationUri": "urn:dkg:pqc:keyrevocation:...",
+  "chainId": 8453,
+  "created": "2026-01-01T00:00:00Z",
+  "eip712Digest": "0x...",
+  "signature": "0x<65-byte r||s||v>"
+}
+```
+
+EIP-712 domain (separate from the DKG KA attestation domain):
+
+```text
+name="DKG PQC Key Registry"
+version="1"
+chainId=<DKG chain>
+verifyingContract=0x0000000000000000000000000000000000000000
+
+PqcKeyBinding(address author,string keyId,string profile,bytes publicKey,
+              string validFrom,string validUntil,string revocationUri,
+              string created)
+```
+
+DKG placement:
+
+```text
+subject:   urn:dkg:pqc:keybinding:<keyId-hex>
+predicate: http://dkg.io/ontology/pqcKeyBinding
+object:    "<full signed binding JSON>"
+```
+
+Index predicates: `pqcKeyBindingHash`, `pqcAuthor`, `pqcKeyId`, `pqcProfile`,
+`pqcEip712Digest`, `pqcValidFrom`, `pqcValidUntil`, `pqcRevocationUri`.
+
+### 6.2 Revocation — `DkgPqcKeyRevocation`
+
+```json
+{
+  "type": "DkgPqcKeyRevocation",
+  "version": 1,
+  "authorAddress": "0xaaaa...aaaa",
+  "keyId": "sha256:...",
+  "revokedAt": "2028-01-01T00:00:00Z",
+  "reason": "rotation",
+  "chainId": 8453,
+  "eip712Digest": "0x...",
+  "signature": "0x<65-byte r||s||v>"
+}
+```
+
+EIP-712 type:
+`PqcKeyRevocation(address author,string keyId,string revokedAt,string reason)`.
+Placement is `urn:dkg:pqc:keyrevocation:<keyId-hex>` with predicate
+`http://dkg.io/ontology/pqcKeyRevocation`.
+
+Revocation is effective from `revokedAt`: proofs created before that instant
+remain historically valid, while current-state verification treats the key as
+revoked.
+
+### 6.3 Local cache — `TrustStore`
+
+The trust store caches verified bindings and pins their hashes; it is not the
+root of trust.
 
 ```json
 {
@@ -149,15 +234,15 @@ lifecycle and does not sign assets.
       "validFrom": "2026-01-01T00:00:00Z",
       "validUntil": "2030-01-01T00:00:00Z",
       "revoked": false,
-      "label": "Umanitek evidence signer"
+      "label": "Umanitek evidence signer",
+      "bindingSha256": "sha256:<signed binding JSON hash>",
+      "bindingEip712Digest": "0x...",
+      "revokedAt": "2028-01-01T00:00:00Z",
+      "revocationSha256": "sha256:<signed revocation JSON hash>"
     }
   ]
 }
 ```
-
-The binding must eventually be published by the author wallet as a DKG KA or
-transparency-log entry. A local trust store is a v0.1 bootstrap, not a complete
-identity system.
 
 ## 7. Error contract
 
