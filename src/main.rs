@@ -192,6 +192,7 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "EvidenceBundle",
             "CompanionPlan",
             "publish_bundle",
+            "publish_async",
         ],
     ));
     checks.push(contains_check(
