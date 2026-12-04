@@ -45,6 +45,7 @@ test in this repository; `NEXT` means required before production.
 | Evidence-bundle data/trust tamper fails | PASS |
 | Companion DKG quads generated | PASS |
 | Mock DKG lifecycle publish through proxy | PASS |
+| HTTPS/mTLS proxy client handshake | PASS (X25519MLKEM768) |
 | Async publisher job polling | PASS (mock) |
 | Wallet-signed EIP-712 key binding | PASS |
 | EIP-712 digest matches ethers v6 vector | PASS |

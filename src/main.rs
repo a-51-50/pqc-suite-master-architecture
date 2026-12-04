@@ -221,6 +221,19 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &dir.join("tests/fixtures/acvp_ml_dsa_65.json"),
         "signer.acvp-fixture",
     ));
+    checks.push(contains_check(
+        &dir.join("src/http_client.rs"),
+        "signer.mtls-proxy-client",
+        &[
+            "PROXY_CA_ENV",
+            "PROXY_IDENTITY_ENV",
+            "install_default_provider",
+        ],
+    ));
+    checks.push(file_check(
+        &dir.join("tests/mtls_client.rs"),
+        "signer.mtls-tests",
+    ));
     checks.push(file_check(
         &dir.join("tests/cross_impl_mldsa.rs"),
         "signer.cross-impl-tests",
