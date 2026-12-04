@@ -70,6 +70,7 @@ test in this repository; `NEXT` means required before production.
 | ML-DSA-65 cert accepted under `--require-pqc-cert` | PASS |
 | Classical cert rejected under `--require-pqc-cert` | PASS |
 | ML-DSA OID matcher | PASS (unit) |
+| Explicit loopback plaintext dev upstream | PASS |
 | TLS resumption/0-RTT disabled in code | PASS (inspection) |
 | Negotiated group checked | PASS (integration) |
 | Rustls fallback CVE pin | PASS (dependency) |
@@ -85,9 +86,11 @@ test in this repository; `NEXT` means required before production.
 
 | Test | Status |
 |---|---|
-| DKG finalize -> signer -> companion proof -> verify | PASS (mock DKG); live NEXT |
-| Companion KA publish lifecycle | PASS (mock DKG); live NEXT |
-| Companion KA fetch and on-chain check | NEXT |
+| DKG finalize -> signer -> companion proof -> verify | PASS (mock + live local node) |
+| Companion KA create/write/finalize/share | PASS (mock + live local node) |
+| Companion KA SWM fetch | PASS (live local node) |
+| Companion KA VM publish | BLOCKED by local mock-chain publisher signer; NEXT on funded EVM testnet |
+| On-chain companion root check | NEXT |
 | Author-wallet key-binding attestation | NEXT |
 | Revocation lookup at verification time | NEXT |
 | On-chain root cross-check | NEXT |
