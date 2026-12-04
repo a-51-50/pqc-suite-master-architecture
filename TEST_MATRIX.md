@@ -76,6 +76,7 @@ test in this repository; `NEXT` means required before production.
 | Legacy mode allows X25519 + warning header | PASS |
 | Health reports strict mode and group | PASS |
 | Client token enforced | PASS |
+| Global rate limit returns 429 + metric | PASS (token bucket) |
 | POST body forwarded to a lifecycle route | PASS |
 | Upstream 409 status/body preserved | PASS |
 | Non-`/api` paths rejected | PASS |

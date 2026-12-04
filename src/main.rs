@@ -296,6 +296,7 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
             "PQC_HANDSHAKE_REQUIRED",
             "UPSTREAM_CERT_PIN_MISMATCH",
             "PQC_CERTIFICATE_REQUIRED",
+            "RATE_LIMITED",
         ],
     ));
     checks.push(contains_check(
