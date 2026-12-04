@@ -324,7 +324,13 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(contains_check(
         &dir.join("src/proxy.rs"),
         "proxy.audit-metrics",
-        &["audit_log", "responses_2xx_total", "duration_ms_total"],
+        &[
+            "audit_log",
+            "responses_2xx_total",
+            "duration_ms_total",
+            "sse_streams_total",
+            "x-pqc-stream",
+        ],
     ));
     checks.push(file_check(
         &dir.join("tests/tls_policy.rs"),
