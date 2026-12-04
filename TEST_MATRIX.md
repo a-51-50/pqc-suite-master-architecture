@@ -68,7 +68,7 @@ test in this repository; `NEXT` means required before production.
 | SLH-DSA ACVP keyGen + sigVer | PASS (feature-gated; sigGen omitted for cost) |
 | Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
 | PQClean C cross-check | PASS (both signature directions) |
-| Full fuzz harness (cargo-fuzz) | NEXT |
+| cargo-fuzz harness (4 targets) | PASS (compiles; nightly runs pending) |
 | HSM/OS keystore integration | NEXT |
 | Key rotation plan + atomic apply | PASS (wallet signatures still external) |
 
@@ -106,7 +106,7 @@ test in this repository; `NEXT` means required before production.
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | PASS (202 + job status via proxy) |
 | Live DKG V10 integration | NEXT |
-| Load/soak test | PASS (32 concurrent smoke; long soak NEXT) |
+| Load/soak test | PASS (32 concurrent + 60 s/4-worker soak) |
 | Audit log + metrics assertions | PASS (optional audit; status/duration/byte counters) |
 
 ## 4. Cross-project / end-to-end

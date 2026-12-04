@@ -222,6 +222,15 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         "signer.acvp-fixture",
     ));
     checks.push(contains_check(
+        &dir.join("fuzz/Cargo.toml"),
+        "signer.fuzz-harness",
+        &["cargo-fuzz", "libfuzzer-sys", "proof_json"],
+    ));
+    checks.push(file_check(
+        &dir.join("fuzz/fuzz_targets/key_binding.rs"),
+        "signer.fuzz-targets",
+    ));
+    checks.push(contains_check(
         &dir.join("src/http_client.rs"),
         "signer.mtls-proxy-client",
         &[
