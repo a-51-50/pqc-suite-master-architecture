@@ -60,8 +60,10 @@ test in this repository; `NEXT` means required before production.
 | Live KA seal verification | PASS (8-quad wallet-binding KA) |
 | Online SWM graph read on mock chain | BLOCKED by mock chain-read authority after restart |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
+| Merkle order/duplicate invariance | PASS |
+| uint256 / reservedKaId boundaries | PASS |
 | ACVP/cross-implementation vectors | NEXT |
-| Fuzz canonicalization/proof parsing | NEXT |
+| Full fuzz harness (cargo-fuzz) | NEXT |
 | HSM/OS keystore integration | NEXT |
 | Key rotation plan + atomic apply | PASS (wallet signatures still external) |
 
