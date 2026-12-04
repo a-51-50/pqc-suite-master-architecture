@@ -53,6 +53,12 @@ test in this repository; `NEXT` means required before production.
 | Bundle embeds and verifies key binding | PASS |
 | Binding/trust snapshot mismatch fails | PASS |
 | Key-binding publish plan through proxy | PASS (mock) |
+| V10 Merkle root recomputation | PASS (live vector + multi-leaf vector) |
+| EIP-712 AuthorAttestation digest | PASS (ethers v6 vector) |
+| Compact author signature recovery | PASS |
+| SWM quads + `_meta` seal fetch | PASS (mock transport) |
+| Live KA seal verification | PASS (8-quad wallet-binding KA) |
+| Online SWM graph read on mock chain | BLOCKED by mock chain-read authority after restart |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
 | ACVP/cross-implementation vectors | NEXT |
 | Fuzz canonicalization/proof parsing | NEXT |
@@ -104,7 +110,9 @@ test in this repository; `NEXT` means required before production.
 | Revocation lookup at verification time | PASS (mock + live DKG fetch) |
 | Live DKG key-binding publish/fetch | PASS (local V10 SWM: 8-quad binding, 6-quad revocation) |
 | Bundle verification against DKG binding | PASS (live local node) |
-| On-chain root cross-check | NEXT |
+| Independent DKG root + author attestation verifier | PASS (live KA, 8 quads) |
+| Online SWM fetch through DKG API | PASS (mock); live mock chain needs authority re-registration |
+| On-chain KAv10 root / NFT owner check | NEXT |
 | Evidence bundle PDF/certificate packaging | NEXT |
 
 ## 5. Acceptance criteria for v0.1

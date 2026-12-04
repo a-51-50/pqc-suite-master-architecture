@@ -104,6 +104,7 @@ Agent / MCP
        <- merkleRoot, eip712Digest, authorAddress, reservedKaId,
           schemeVersion, chainId, kav10Address
   -> pqc-dkg-signer sign (detached proof)
+  -> pqc-dkg-signer dkg-verify (recompute root + author attestation)
   -> store proof in KA B / evidence bundle (embed the wallet binding)
   -> pqc-dkg-signer bundle-verify-online (fetch binding from DKG)
   -> pqc-dkg-signer bundle-publish (companion KA lifecycle through the proxy)
@@ -142,6 +143,20 @@ lifecycle and does not sign assets.
 8. Check created/expires and clock skew; reject future/expired proofs.
 9. Require all checks to pass. Integrity-only mode requires an explicit
    `--allow-unbound` flag and must not be used for evidence.
+
+`pqc-dkg-signer dkg-verify` implements steps 1, 2, 6, 7 and 8 for public KAs:
+it recomputes the V10 structured Merkle root, rebuilds the
+`KnowledgeAssetsLifecycle/3.0.0` `AuthorAttestation` digest, and recovers the
+author from the compact `(r, vs)` seal signature. `dkg-verify-online` resolves
+the KA's `assertionGraph`, fetches SWM quads and reads the seal signature from
+`_meta`.
+
+Still open on the independent-verifier track:
+
+- reading the on-chain `KnowledgeAssetsV10` root/event and NFT owner, and binding
+  the UAL/kaId to that on-chain state;
+- full XSD value-space canonicalization for arbitrary non-store-canonical terms;
+- private-subtree reconstruction (private roots must currently be supplied).
 
 ## 6. Key binding contract
 

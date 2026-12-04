@@ -196,6 +196,8 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "PqcKeyBinding",
             "PqcKeyRevocation",
             "fetch_key_binding",
+            "DkgAuthorAttestation",
+            "structured_merkle_root_v10",
         ],
     ));
     checks.push(contains_check(
@@ -229,6 +231,16 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &dir.join("src/remote.rs"),
         "signer.dkg-binding-lookup",
         &["fetch_key_binding", "pqcKeyRevocation", "_shared_memory"],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/dkg_verify.rs"),
+        "signer.independent-dkg-verifier",
+        &[
+            "AUTHOR_ATTESTATION_DOMAIN_VERSION",
+            "structured_merkle_root_v10",
+            "recover_compact_signer",
+            "DKG_NO_PRIVATE_DATA_V10",
+        ],
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(
