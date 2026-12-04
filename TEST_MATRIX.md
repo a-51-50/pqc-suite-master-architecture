@@ -33,6 +33,7 @@ test in this repository; `NEXT` means required before production.
 | Encrypted key file round-trip | PASS |
 | Passphrase rekey preserves key ID | PASS |
 | Key file permissions | PASS (Unix 0600; Windows inherits ACL) |
+| Oversized key file rejected | PASS |
 | Wrong passphrase fails | PASS |
 | Key-file tamper fails | PASS |
 | Canonical bytes change with metadata | PASS |

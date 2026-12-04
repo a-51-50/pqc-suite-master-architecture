@@ -356,7 +356,12 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(contains_check(
         &dir.join("src/keyfile.rs"),
         "signer.key-file-permissions",
-        &["restrict_permissions", "0o600", "rekey"],
+        &[
+            "restrict_permissions",
+            "0o600",
+            "rekey",
+            "MAX_KEY_FILE_BYTES",
+        ],
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(&dir.join("SECURITY.md"), "signer.security"));
