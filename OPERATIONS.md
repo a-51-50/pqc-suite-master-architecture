@@ -144,6 +144,19 @@ Publish the new binding and the old revocation with
 `key-binding-publish` / `key-binding-revoke-publish`. Old proofs remain
 historically valid before `revokedAt`.
 
+Passphrase-only rotation keeps the same key and key ID:
+
+```powershell
+$env:DKG_PQC_PASSPHRASE = "<current>"
+$env:DKG_PQC_NEW_PASSPHRASE = "<new>"
+cargo run -- key-rekey --key .\keys\author-2026.bin `
+  --out .\keys\author-2026-rekeyed.bin
+```
+
+Verify the new key ID matches, sign a test artifact, then remove the old file.
+Rekeying is not a compromise response; a leaked key requires the rotation and
+revocation flow above.
+
 ## 6. Suspected key compromise
 
 1. Create and sign a revocation for the affected key immediately.

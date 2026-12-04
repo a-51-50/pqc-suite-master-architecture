@@ -31,6 +31,7 @@ test in this repository; `NEXT` means required before production.
 | Missing trust store fails closed | PASS |
 | Explicit integrity-only mode works | PASS |
 | Encrypted key file round-trip | PASS |
+| Passphrase rekey preserves key ID | PASS |
 | Key file permissions | PASS (Unix 0600; Windows inherits ACL) |
 | Wrong passphrase fails | PASS |
 | Key-file tamper fails | PASS |
