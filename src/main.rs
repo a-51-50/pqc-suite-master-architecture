@@ -399,6 +399,7 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
             "WebPkiClientVerifier",
             "ClientIdentity",
             "build_server_config",
+            "with_crls",
         ],
     ));
     checks.push(file_check(
