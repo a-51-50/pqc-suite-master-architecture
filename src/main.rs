@@ -224,7 +224,12 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(contains_check(
         &dir.join("fuzz/Cargo.toml"),
         "signer.fuzz-harness",
-        &["cargo-fuzz", "libfuzzer-sys", "proof_json"],
+        &[
+            "cargo-fuzz",
+            "libfuzzer-sys",
+            "proof_json",
+            "timestamp_reply",
+        ],
     ));
     checks.push(file_check(
         &dir.join("fuzz/fuzz_targets/key_binding.rs"),
