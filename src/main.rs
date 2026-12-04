@@ -314,6 +314,11 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
         "proxy.plaintext-dev",
         &["PLAINTEXT_DEV", "allow_plaintext_upstream"],
     ));
+    checks.push(contains_check(
+        &dir.join("src/proxy.rs"),
+        "proxy.http2-upstream",
+        &["http2::handshake", "x-pqc-http"],
+    ));
     checks.push(file_check(
         &dir.join("tests/tls_policy.rs"),
         "proxy.tls-tests",
