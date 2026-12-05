@@ -150,6 +150,7 @@ fn check_master_docs(master: &Path, checks: &mut Vec<Check>) {
         ("master.integration", "INTEGRATION_CONTRACT.md"),
         ("master.test-matrix", "TEST_MATRIX.md"),
         ("master.worklog", "WORKLOG.md"),
+        ("master.release-notes", "RELEASE_NOTES.md"),
         ("master.operations", "OPERATIONS.md"),
         ("master.decisions", "DECISIONS/0002-dkg-native-pqc-seal.md"),
         (
@@ -167,6 +168,10 @@ fn check_master_docs(master: &Path, checks: &mut Vec<Check>) {
         }
     }
 
+    checks.push(file_check(
+        &master.join("scripts/verify.ps1"),
+        "master.verify-script",
+    ));
     checks.push(contains_check(
         &master.join("THREAT_MODEL.md"),
         "master.threat-hndl",
@@ -374,6 +379,7 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
         &["CryptProtectData", "CryptUnprotectData", "DPAPI_ENTROPY"],
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
+    checks.push(file_check(&dir.join("CHANGELOG.md"), "signer.changelog"));
     checks.push(file_check(&dir.join("SECURITY.md"), "signer.security"));
     checks.push(file_check(
         &dir.join("LICENSE-APACHE"),
@@ -475,6 +481,7 @@ fn check_proxy(dir: &Path, checks: &mut Vec<Check>) {
         "proxy.tls-tests",
     ));
     checks.push(file_check(&dir.join("README.md"), "proxy.readme"));
+    checks.push(file_check(&dir.join("CHANGELOG.md"), "proxy.changelog"));
     checks.push(file_check(&dir.join("SECURITY.md"), "proxy.security"));
     checks.push(file_check(
         &dir.join("LICENSE-APACHE"),

@@ -12,8 +12,9 @@ projects live in sibling folders and are intentionally independent:
 
 The original handoff markdown files are retained as historical inputs. The new
 `ARCHITECTURE.md`, `THREAT_MODEL.md`, `INTEGRATION_CONTRACT.md`, `TEST_MATRIX.md`,
-`OPERATIONS.md`, `WORKLOG.md` and `DECISIONS/` documents are the normative
-contract. `WORKLOG.md` is the narrative "what was done / what is blocked" log.
+`OPERATIONS.md`, `WORKLOG.md`, `RELEASE_NOTES.md` and `DECISIONS/` documents are
+the normative contract. `WORKLOG.md` is the narrative "what was done / what is
+blocked" log; `RELEASE_NOTES.md` is the current handoff snapshot.
 
 ## Why the original handoff needed correction
 
@@ -40,7 +41,16 @@ The corrected design therefore:
 ## Quick check
 
 ```powershell
-# from this folder
+# from this folder: fmt, clippy, all tests and the doctor
+.\scripts\verify.ps1
+
+# include the slow SLH-DSA-128s test
+.\scripts\verify.ps1 -Slow
+```
+
+The doctor alone:
+
+```powershell
 cargo run -- --root .. --run-tests
 ```
 

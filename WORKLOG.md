@@ -12,17 +12,18 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `999518e` | 98 | 78 tests default, 81 with `slh-dsa-128s` |
-| `pqc-tls-proxy-connector` | `main` | `5a42875` | 56 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `ab89ac0` | 72 | doctor 72/72 |
+| `pqc-dkg-signer` | `main` | `0072992` | 99 | 78 tests default, 81 with `slh-dsa-128s` |
+| `pqc-tls-proxy-connector` | `main` | `52ea2aa` | 57 | 30 active tests + 1 ignored soak |
+| `pqc-suite-master-architecture` | `main` | `aac703c` | 74 | doctor 76/76 |
 
 *The commit that updates this `WORKLOG.md` comes after the snapshot above; use
 `git log -1` for the current HEAD.*
 
 ## Paused here — next session
 
-Paused on 2026-12-05 after adding Windows DPAPI key protection. No in-flight
-code and no uncommitted changes are intended.
+Paused on 2026-12-05 after the 0.1.0 source-release finalization. All locally
+executable scope is complete; remaining items are external or explicitly out of
+scope. No in-flight code and no uncommitted changes are intended.
 
 Next recommended, in order:
 
@@ -276,6 +277,9 @@ cargo run -- --root .. --run-tests
   signing without a passphrase, tamper/export tests and an isolated FFI module.
 - Added a 64 MiB paused-reader SSE backpressure soak that bounds upstream
   buffering and drains the rest after resuming.
+- Added `CHANGELOG.md` to both runtime projects, `RELEASE_NOTES.md`, a
+  `scripts/verify.ps1` full-check script and reproducible CI (`--locked`, NASM
+  on Windows).
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
@@ -285,8 +289,9 @@ cargo run -- --root .. --run-tests
 | What is the architecture and boundary? | `ARCHITECTURE.md` |
 | What is the threat model? | `THREAT_MODEL.md` |
 | What is the DKG integration contract? | `INTEGRATION_CONTRACT.md` |
-| What is verified, blocked or next? | `TEST_MATRIX.md`, this file |
+| What is verified, blocked or next? | `TEST_MATRIX.md`, `WORKLOG.md`, `RELEASE_NOTES.md` |
 | How does an operator run it? | `OPERATIONS.md` |
+| How do I run every local check? | `scripts/verify.ps1` |
 | Why was a design chosen? | `DECISIONS/0001`-`0008` |
 | How do I use the signer CLI? | signer `README.md` |
 | How do I configure the proxy? | proxy `README.md`, `config.example.toml` |

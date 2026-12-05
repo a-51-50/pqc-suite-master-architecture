@@ -1,0 +1,78 @@
+# Release notes — PQC hardening suite 0.1.0
+
+Release date: 2026-12-05
+Status: source release, local/offline verification complete; external
+deployments pending.
+
+## Projects
+
+| Project | Repository | Version |
+|---|---|---|
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.0 |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.0 |
+| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.0 |
+
+The three projects stay separate: no workspace, no path dependency and
+`publish = false`.
+
+## Included
+
+- Detached ML-DSA-65 / optional SLH-DSA-128s seal proofs for DKG V10 Knowledge
+  Assets, plus wallet-signed key bindings, revocation and rotation.
+- Independent DKG V10 root/author verification and a mock-tested plain JSON-RPC
+  on-chain verifier.
+- Encrypted key files, passphrase rekey and Windows DPAPI protection.
+- Printable HTML evidence reports and portable evidence packs with exact bundle
+  bytes, SHA-256 manifests and an optional detached PQC manifest signature.
+- RFC 3161 timestamp request/verification with nonce/imprint binding and optional
+  OpenSSL CMS/TSA-chain verification.
+- Strict TLS 1.3 hybrid proxy with SPKI pinning, ML-DSA certificate policy,
+  HTTP/2, SSE streaming/backpressure, audit/metrics, rate limits and graceful
+  shutdown.
+- Optional mTLS with CA/CRL verification and CA/CRL hot reload.
+- Doctor, test matrix, operations runbook, ADRs and a central work log.
+
+## Verification snapshot
+
+| Check | Result |
+|---|---|
+| Signer tests | 78 default / 81 with SLH-DSA |
+| Proxy tests | 30 active / 1 ignored soak |
+| Master doctor | 76/76 |
+| Clippy `-D warnings` | clean in all three projects |
+| OpenSSL 3.5.5 RFC 3161 interop | pass |
+| mTLS CRL hot reload | pass |
+| SSE backpressure soak | pass (64 MiB stream, 16 MiB bound) |
+| Windows DPAPI | pass (protect/sign/tamper/export) |
+
+Run the complete local check with:
+
+```powershell
+.\scripts\verify.ps1
+# include the slow SLH-DSA suite:
+.\scripts\verify.ps1 -Slow
+```
+
+## External blockers
+
+These are intentionally not claimed as complete:
+
+- Funded Base Sepolia/testnet deployment and VM mint.
+- Live remote / multi-node DKG V10 deployment.
+- PKCS#11/HSM integration with a PQC-capable token.
+- FIPS 140-3 module validation.
+
+Signed PDF/PAdES is out of scope for this release: PAdES is CMS/RSA/ECDSA
+oriented. The supported evidence format is the RFC 3161 timestamp, printable
+HTML report and signed evidence pack.
+
+## Security notes
+
+- This is not a FIPS 140-3 validated module.
+- DPAPI is user-scoped at-rest protection, not a hardware boundary.
+- The pack manifest is unsigned by default; use `--key` to sign it.
+- Timestamp CMS/TSA-chain verification requires `--tsa-ca` and OpenSSL.
+- Never publish a key file, DPAPI blob, bearer token or TSA credential.
+
+See `WORKLOG.md`, `TEST_MATRIX.md`, `OPERATIONS.md` and each project's
+`SECURITY.md` for the detailed status and limits.
