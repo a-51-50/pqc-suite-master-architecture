@@ -12,24 +12,24 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `0fa3bfb` | 96 | 77 tests default, 80 with `slh-dsa-128s` |
+| `pqc-dkg-signer` | `main` | `999518e` | 98 | 78 tests default, 81 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `2942c5f` | 54 | 29 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `c97d27a` | 71 | doctor 70/70 |
+| `pqc-suite-master-architecture` | `main` | `ab89ac0` | 72 | doctor 72/72 |
 
-*The commit that adds this `WORKLOG.md` comes after the snapshot above; use
+*The commit that updates this `WORKLOG.md` comes after the snapshot above; use
 `git log -1` for the current HEAD.*
 
 ## Paused here — next session
 
-Paused on 2026-12-05 after completing proxy mTLS CA/CRL hot reload. No in-flight
+Paused on 2026-12-05 after adding Windows DPAPI key protection. No in-flight
 code and no uncommitted changes are intended.
 
 Next recommended, in order:
 
-1. **HSM / OS keystore** — Windows DPAPI/CNG wrapper or a PKCS#11 abstraction;
-   no PQC-capable token is currently available.
-2. **SSE sustained backpressure soak** — timing is covered, long slow-reader
+1. **SSE sustained backpressure soak** — timing is covered, long slow-reader
    byte accounting is not.
+2. **PKCS#11 / HSM** — Windows DPAPI is done; a PQC-capable token is still
+   needed for the hardware boundary.
 3. External items only when resources exist: funded testnet/VM mint, live
    remote/multi-node DKG, FIPS validation.
 4. Signed PDF/PAdES remains deliberately out of scope; RFC 3161, the HTML report
@@ -76,6 +76,12 @@ on `127.0.0.1:9320` were not modified.
 - `key-rekey` rotates the passphrase without changing the key or key ID, rejects
   the same normalized source/destination, and reloads the new file before
   returning.
+- Windows DPAPI protection: `key-protect` replaces the passphrase with the
+  current user's DPAPI, `sign`/`bundle-pack` detect the format and need no
+  passphrase, and `key-unprotect` exports back to a passphrase file. The public
+  header stays readable for `key-id`; the private key and a duplicate header are
+  protected. DPAPI is user-scoped at-rest protection, not an HSM. The DPAPI FFI
+  is the only `unsafe` module; the rest of the crate denies unsafe code.
 - Wallet-signed `DkgPqcKeyBinding` with a dedicated EIP-712 domain, create/sign/
   verify/trust/quads/publish/fetch flows.
 - Wallet-signed `DkgPqcKeyRevocation`; revocation is effective from `revokedAt`,
@@ -237,7 +243,7 @@ cargo run -- --root .. --run-tests
 |---|---|---|
 | Funded Base Sepolia/testnet + VM mint | BLOCKED | Needs a funded publisher wallet and live RPC; local mock chain lacks a valid publisher signer. |
 | Live remote / multi-node DKG | BLOCKED | Needs a reachable DKG V10 deployment with read authority; the blackbox node must not be touched. |
-| HSM / PKCS#11 / OS keystore | NEXT | No PQC-capable token available. Encrypted key file is the current boundary; DPAPI/CNG is a possible Windows-only step. |
+| HSM / PKCS#11 / OS keystore | PARTIAL | Windows DPAPI is implemented and tested. PKCS#11/HSM still needs a PQC-capable token; the encrypted key file remains the portable boundary. |
 | Signed PDF / PAdES | NOT IMPLEMENTED | PAdES is CMS/RSA/ECDSA-oriented; RFC 3161 + HTML report + signed pack is the current evidence format. |
 | Pure-Rust CMS verification | NOT IMPLEMENTED | Deliberately delegated to `openssl ts -verify` with `--tsa-ca`; a full CMS/PKI parser is a separate project. |
 | SSE sustained backpressure soak | NEXT | Timing is covered; a long slow-reader soak with byte accounting is still missing. |
@@ -268,6 +274,8 @@ cargo run -- --root .. --run-tests
 - Added a slow-SSE timing test proving events are forwarded before upstream EOF.
 - Added mTLS CA/CRL hot reload with SHA-256 change detection, atomic verifier
   swap, fail-closed reload errors and a two-client revocation test.
+- Added Windows DPAPI key protection (`key-protect`/`key-unprotect`), DPAPI
+  signing without a passphrase, tamper/export tests and an isolated FFI module.
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map

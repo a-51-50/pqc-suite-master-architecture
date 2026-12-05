@@ -32,6 +32,7 @@ test in this repository; `NEXT` means required before production.
 | Explicit integrity-only mode works | PASS |
 | Encrypted key file round-trip | PASS |
 | Passphrase rekey preserves key ID | PASS |
+| Windows DPAPI key protect/unprotect | PASS (Windows; rejected on other platforms) |
 | Key file permissions | PASS (Unix 0600; Windows inherits ACL) |
 | Oversized key file rejected | PASS |
 | Wrong passphrase fails | PASS |
@@ -71,7 +72,7 @@ test in this repository; `NEXT` means required before production.
 | Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
 | PQClean C cross-check | PASS (both signature directions) |
 | cargo-fuzz harness (4 targets) | PASS (compiles; nightly runs pending) |
-| HSM/OS keystore integration | NEXT |
+| HSM/OS keystore integration | PARTIAL (Windows DPAPI; PKCS#11/HSM NEXT) |
 | Key rotation plan + atomic apply | PASS (wallet signatures still external) |
 
 ## 3. `pqc-tls-proxy-connector`

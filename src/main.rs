@@ -212,7 +212,7 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
     checks.push(contains_check(
         &dir.join("src/lib.rs"),
         "signer.no-unsafe",
-        &["#![forbid(unsafe_code)]"],
+        &["#![deny(unsafe_code)]"],
     ));
     checks.push(file_check(
         &dir.join("tests/security_tests.rs"),
@@ -364,7 +364,14 @@ fn check_signer(dir: &Path, checks: &mut Vec<Check>) {
             "0o600",
             "rekey",
             "MAX_KEY_FILE_BYTES",
+            "save_dpapi",
+            "protect_dpapi",
         ],
+    ));
+    checks.push(contains_check(
+        &dir.join("src/dpapi.rs"),
+        "signer.windows-dpapi",
+        &["CryptProtectData", "CryptUnprotectData", "DPAPI_ENTROPY"],
     ));
     checks.push(file_check(&dir.join("README.md"), "signer.readme"));
     checks.push(file_check(&dir.join("SECURITY.md"), "signer.security"));
