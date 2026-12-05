@@ -88,6 +88,7 @@ test in this repository; `NEXT` means required before production.
 | mTLS client certificate accepted | PASS (private CA) |
 | Anonymous mTLS client rejected | PASS |
 | Revoked client certificate rejected | PASS (CA-signed CRL) |
+| CRL hot reload without restart | PASS (revoked client dropped, valid client kept) |
 | Global rate limit returns 429 + metric | PASS (token bucket) |
 | Per-client rate limit returns 429 + metric | PASS (fingerprint/IP bucket) |
 | POST body forwarded to a lifecycle route | PASS |
