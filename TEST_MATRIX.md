@@ -109,7 +109,7 @@ test in this repository; `NEXT` means required before production.
 | Upstream certificate failure mapping | PASS (`UPSTREAM_CERT_INVALID`) |
 | SSE pass-through + marker/metric | PASS |
 | SSE streaming timing without EOF buffering | PASS (mock slow SSE) |
-| SSE sustained backpressure soak | NEXT |
+| SSE sustained backpressure soak | PASS (64 MiB paused reader, 16 MiB bound) |
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | PASS (202 + job status via proxy) |
 | Live DKG V10 integration | NEXT |

@@ -13,7 +13,7 @@ the snapshot table and the verification table current, then append a dated entry
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
 | `pqc-dkg-signer` | `main` | `999518e` | 98 | 78 tests default, 81 with `slh-dsa-128s` |
-| `pqc-tls-proxy-connector` | `main` | `2942c5f` | 54 | 29 active tests + 1 ignored soak |
+| `pqc-tls-proxy-connector` | `main` | `5a42875` | 56 | 30 active tests + 1 ignored soak |
 | `pqc-suite-master-architecture` | `main` | `ab89ac0` | 72 | doctor 72/72 |
 
 *The commit that updates this `WORKLOG.md` comes after the snapshot above; use
@@ -26,13 +26,11 @@ code and no uncommitted changes are intended.
 
 Next recommended, in order:
 
-1. **SSE sustained backpressure soak** — timing is covered, long slow-reader
-   byte accounting is not.
-2. **PKCS#11 / HSM** — Windows DPAPI is done; a PQC-capable token is still
+1. **PKCS#11 / HSM** — Windows DPAPI is done; a PQC-capable token is still
    needed for the hardware boundary.
-3. External items only when resources exist: funded testnet/VM mint, live
+2. External items only when resources exist: funded testnet/VM mint, live
    remote/multi-node DKG, FIPS validation.
-4. Signed PDF/PAdES remains deliberately out of scope; RFC 3161, the HTML report
+3. Signed PDF/PAdES remains deliberately out of scope; RFC 3161, the HTML report
    and the signed evidence pack are the current evidence format.
 
 All three repositories are independent, marked `publish = false`, and have no
@@ -181,7 +179,8 @@ on `127.0.0.1:9320` were not modified.
 - Audit events and Prometheus-style metrics; `/health` and `/metrics` are local.
 - Graceful shutdown drains active connections.
 - SSE pass-through marked `X-PQC-STREAM: sse`; slow-SSE test proves the first
-  event is forwarded before upstream EOF.
+  event is forwarded before upstream EOF, and a 64 MiB paused-reader soak proves
+  upstream backpressure instead of full buffering.
 - 32-request concurrency test and an opt-in soak with metric consistency.
 
 **Proxy tests**
@@ -246,7 +245,6 @@ cargo run -- --root .. --run-tests
 | HSM / PKCS#11 / OS keystore | PARTIAL | Windows DPAPI is implemented and tested. PKCS#11/HSM still needs a PQC-capable token; the encrypted key file remains the portable boundary. |
 | Signed PDF / PAdES | NOT IMPLEMENTED | PAdES is CMS/RSA/ECDSA-oriented; RFC 3161 + HTML report + signed pack is the current evidence format. |
 | Pure-Rust CMS verification | NOT IMPLEMENTED | Deliberately delegated to `openssl ts -verify` with `--tsa-ca`; a full CMS/PKI parser is a separate project. |
-| SSE sustained backpressure soak | NEXT | Timing is covered; a long slow-reader soak with byte accounting is still missing. |
 | FIPS 140-3 validation | NOT CLAIMED | Implemented algorithms are FIPS 204/205, but this is not a validated module. |
 | mTLS CA subject change without restart | LIMITED | Root hints are fixed at startup; CRL rotation and same-subject CA renewal are hot. |
 | DKG root/author re-check in `bundle-verify-online` | PARTIAL | Online bundle verification checks the DKG binding/revocation; independent root/on-chain checks are separate commands. |
@@ -276,6 +274,8 @@ cargo run -- --root .. --run-tests
   swap, fail-closed reload errors and a two-client revocation test.
 - Added Windows DPAPI key protection (`key-protect`/`key-unprotect`), DPAPI
   signing without a passphrase, tamper/export tests and an isolated FFI module.
+- Added a 64 MiB paused-reader SSE backpressure soak that bounds upstream
+  buffering and drains the rest after resuming.
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
