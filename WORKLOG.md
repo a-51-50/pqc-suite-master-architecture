@@ -12,7 +12,7 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `0072992` | 99 | 78 tests default, 81 with `slh-dsa-128s` |
+| `pqc-dkg-signer` | `main` | `cc6558b` | 100 | 78 tests default, 81 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `52ea2aa` | 57 | 30 active tests + 1 ignored soak |
 | `pqc-suite-master-architecture` | `main` | `b021549` (release) | 75 at release | doctor 76/76 |
 
@@ -252,21 +252,40 @@ home:
   - pool #2 `0xe1564127BC48c52C2FA51ec3ab40707cC85025dD`
   - pool #3 `0xC8e6575EC7e4cb3f93807382D6e769b96da11a4B`
 
-Faucet result: 3 × 1000 TRAC, **0 ETH**. The DKG faucet's native transfer failed
-because its gas wallet held `0.000883` ETH and needed `0.00100055`; one wallet
-also missed TRAC because of a nonce race. This is a faucet-liquidity issue, not
-a configuration error.
+Faucet result: 3 × 1000 TRAC, 0 ETH from the DKG faucet because its gas wallet was
+short. A no-account VibeKast faucet then sent 0.0001 Base Sepolia ETH to the
+primary wallet, which was enough for two publishes.
 
-Next: fund the primary operational wallet with a small amount of Base Sepolia
-ETH (0.0001-0.001), then `dkg start` in that home, publish/finalize a KA, run the
-VM mint and `dkg-verify-onchain`.
+Live results:
+
+- `pqc-live-20261205-1`: UAL
+  `did:dkg:base:84532/0xc2f9478f1f7d6ee2fa2ba21430b0b5b1500c6453/0`,
+  tx `0x06ed748541e0375ea0be38a3196f6652371fc63810f8e26eec05699693700613`,
+  block `67804934`, root `0x0a4a2551...926a1e`.
+- `pqc-live-sign-20261205`: UAL
+  `did:dkg:base:84532/0xc2f9478f1f7d6ee2fa2ba21430b0b5b1500c6453/1`,
+  tx `0x5250117cf4dff568b8003a3e4680eedbfd619e6bb4ef7ae93f689a96836d9089`,
+  block `67819610`, same root.
+- Independent DKG verifier: Merkle root valid, EIP-712 digest
+  `0xf064d0d4...04f094` matched, author signature recovered the expected
+  `0xc2f9478f...c6453`.
+- Live on-chain verifier: chain ID, `getMerkleRoots` tuple array, `ownerOf` and
+  `KnowledgeAssetCreated` all matched for both KAs on Base Sepolia.
+- PQC evidence: ML-DSA-65 proof over the live seal, trust store, valid bundle,
+  printable report, signed pack manifest, and a FreeTSA RFC 3161 timestamp whose
+  CMS/TSA chain verified with the FreeTSA CA bundle.
+
+Live-test findings fixed in the signer: `getMerkleRoots` returns
+`(publisher, root, timestamp)[]`, `KnowledgeAssetCreated` stores the root in the
+second ABI head slot, public RPC `eth_getLogs` needs 200-block chunks, `_meta`
+subjects preserve the checksummed author casing, and the packed `reservedKaId`
+(not the UAL suffix) is what the EIP-712 digest signs.
 
 ## Remaining and blocked
 
 | Item | Status | Why / next step |
 |---|---|---|
-| Funded Base Sepolia/testnet + VM mint | PARTIAL | Testnet home configured and 3 × 1000 TRAC funded; gas ETH is pending. DKG faucet ETH wallet was short by ~0.00012 ETH. Fund the primary wallet and retry. |
-| Live remote / multi-node DKG | BLOCKED | Needs a reachable DKG V10 deployment with read authority; the blackbox node must not be touched. |
+| Live remote / multi-node DKG | BLOCKED | A single live Base Sepolia node is verified; a multi-node remote deployment still needs infrastructure and read authority. |
 | HSM / PKCS#11 / OS keystore | PARTIAL | Windows DPAPI is implemented and tested. PKCS#11/HSM still needs a PQC-capable token; the encrypted key file remains the portable boundary. |
 | Signed PDF / PAdES | NOT IMPLEMENTED | PAdES is CMS/RSA/ECDSA-oriented; RFC 3161 + HTML report + signed pack is the current evidence format. |
 | Pure-Rust CMS verification | NOT IMPLEMENTED | Deliberately delegated to `openssl ts -verify` with `--tsa-ca`; a full CMS/PKI parser is a separate project. |
@@ -304,6 +323,13 @@ VM mint and `dkg-verify-onchain`.
 - Added `CHANGELOG.md` to both runtime projects, `RELEASE_NOTES.md`, a
   `scripts/verify.ps1` full-check script and reproducible CI (`--locked`, NASM
   on Windows).
+- Initialized a fresh Base Sepolia testnet node, funded it through a no-account
+  faucet, minted two KAs, verified their DKG root/author and live on-chain
+  root/owner/created event, then built and verified a PQC bundle, signed pack and
+  FreeTSA RFC 3161 timestamp.
+- Fixed the live findings: `getMerkleRoots` tuple array, created-event ABI head,
+  200-block log chunks, `_meta` author casing, packed `reservedKaId`, direct DKG
+  bearer auth and VM assertion graph scoping.
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map

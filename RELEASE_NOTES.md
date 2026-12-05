@@ -44,6 +44,11 @@ The three projects stay separate: no workspace, no path dependency and
 | mTLS CRL hot reload | pass |
 | SSE backpressure soak | pass (64 MiB stream, 16 MiB bound) |
 | Windows DPAPI | pass (protect/sign/tamper/export) |
+| Live Base Sepolia node + 2 VM mints | pass (chain 84532) |
+| Live DKG Merkle root + EIP-712 author | pass |
+| Live on-chain root/owner/created event | pass |
+| Live FreeTSA RFC 3161 + CMS/TSA chain | pass |
+| Full live PQC bundle + signed pack | pass |
 
 Run the complete local check with:
 
@@ -57,8 +62,7 @@ Run the complete local check with:
 
 These are intentionally not claimed as complete:
 
-- Funded Base Sepolia/testnet deployment and VM mint.
-- Live remote / multi-node DKG V10 deployment.
+- Live remote / multi-node DKG V10 deployment (single-node Base Sepolia is done).
 - PKCS#11/HSM integration with a PQC-capable token.
 - FIPS 140-3 module validation.
 

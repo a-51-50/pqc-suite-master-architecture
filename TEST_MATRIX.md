@@ -61,9 +61,9 @@ test in this repository; `NEXT` means required before production.
 | V10 Merkle root recomputation | PASS (live vector + multi-leaf vector) |
 | EIP-712 AuthorAttestation digest | PASS (ethers v6 vector) |
 | Compact author signature recovery | PASS |
-| SWM quads + `_meta` seal fetch | PASS (mock transport) |
-| Live KA seal verification | PASS (8-quad wallet-binding KA) |
-| Online SWM graph read on mock chain | BLOCKED by mock chain-read authority after restart |
+| SWM quads + `_meta` seal fetch | PASS (mock + live Base Sepolia) |
+| Live KA seal verification | PASS (8-quad wallet-binding KA; live Base Sepolia KA /1) |
+| Online SWM graph read on mock chain | PASS on live Base Sepolia; documented mock-chain authority limit |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
 | Merkle order/duplicate invariance | PASS |
 | uint256 / reservedKaId boundaries | PASS |
@@ -71,7 +71,7 @@ test in this repository; `NEXT` means required before production.
 | SLH-DSA ACVP keyGen + sigVer | PASS (feature-gated; sigGen omitted for cost) |
 | Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
 | PQClean C cross-check | PASS (both signature directions) |
-| cargo-fuzz harness (4 targets) | PASS (compiles; nightly runs pending) |
+| cargo-fuzz harness (5 targets) | PASS (compiles; nightly runs pending) |
 | HSM/OS keystore integration | PARTIAL (Windows DPAPI; PKCS#11/HSM NEXT) |
 | Key rotation plan + atomic apply | PASS (wallet signatures still external) |
 
@@ -112,7 +112,7 @@ test in this repository; `NEXT` means required before production.
 | SSE sustained backpressure soak | PASS (64 MiB paused reader, 16 MiB bound) |
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | PASS (202 + job status via proxy) |
-| Live DKG V10 integration | PARTIAL (testnet home configured; ETH gas pending) |
+| Live DKG V10 integration | PASS (Base Sepolia WM/SWM/VM; root + author verified) |
 | Load/soak test | PASS (32 concurrent + 60 s/4-worker soak) |
 | Audit log + metrics assertions | PASS (optional audit; status/duration/byte counters) |
 
@@ -123,16 +123,17 @@ test in this repository; `NEXT` means required before production.
 | DKG finalize -> signer -> companion proof -> verify | PASS (mock + live local node) |
 | Companion KA create/write/finalize/share | PASS (mock + live local node) |
 | Companion KA SWM fetch | PASS (live local node) |
-| Companion KA VM publish | PARTIAL: testnet wallets have TRAC; Base Sepolia gas ETH pending |
-| On-chain companion root + created-event check | PASS (mock JSON-RPC; live NEXT) |
+| Companion KA VM publish | PASS (live Base Sepolia: 2 KAs minted) |
+| On-chain companion root + created-event check | PASS (live Base Sepolia + mock) |
 | Author-wallet key-binding attestation | PASS (artifact + mock + live DKG fetch) |
 | Revocation lookup at verification time | PASS (mock + live DKG fetch) |
 | Live DKG key-binding publish/fetch | PASS (local V10 SWM: 8-quad binding, 6-quad revocation) |
 | Bundle verification against DKG binding | PASS (live local node) |
 | Independent DKG root + author attestation verifier | PASS (live KA, 8 quads) |
-| Online SWM fetch through DKG API | PASS (mock); live mock chain needs authority re-registration |
-| On-chain KAv10 root / NFT owner check | PASS (mock JSON-RPC); live funded testnet NEXT |
-| `KnowledgeAssetCreated` event replay | PASS (mock `eth_getLogs`) |
+| Online SWM fetch through DKG API | PASS (live Base Sepolia + mock) |
+| On-chain KAv10 root / NFT owner check | PASS (live Base Sepolia + mock) |
+| `KnowledgeAssetCreated` event replay | PASS (live Base Sepolia + mock `eth_getLogs`) |
+| Full live evidence pack (PQC + FreeTSA) | PASS (bundle, signed pack, CMS/TSA verified) |
 | Evidence report (printable HTML, escaped) | PASS (signed PDF NEXT; RFC 3161 PASS) |
 | Portable evidence pack + manifest hashes | PASS |
 | RFC 3161 timestamp request + reply binding | PASS (optional OpenSSL CMS verification) |
