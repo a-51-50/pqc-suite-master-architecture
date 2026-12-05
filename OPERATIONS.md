@@ -108,10 +108,17 @@ cargo run -- bundle-verify --bundle .\bundle.json --trust .\trust.json
 cargo run -- dkg-verify --seal .\seal.json --quads .\quads.json `
   --author-r 0x<r> --author-vs 0x<vs>
 
-# DKG-fetched binding and revocation, plus proof/binding match
+# DKG-fetched binding/revocation, plus DKG root/author re-check
 cargo run -- bundle-verify-online --bundle .\bundle.json `
-  --context-graph "<cg>" --proxy http://127.0.0.1:8900
+  --context-graph "<cg>" --proxy http://127.0.0.1:8900 `
+  --verify-seal --author-r 0x<r> --author-vs 0x<vs>
+```
 
+On the publisher node omit `--author-r/--author-vs` to read the `_meta` seal;
+on a replica supply them. Without `--verify-seal`, only the binding/revocation
+check runs. The on-chain root/owner check remains a separate command.
+
+```powershell
 # On-chain root, owner and mint event
 cargo run -- dkg-verify-onchain --seal .\seal.json `
   --rpc-url https://<rpc> --storage-contract 0x<DKGKnowledgeAssets> `

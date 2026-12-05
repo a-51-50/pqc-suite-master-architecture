@@ -137,6 +137,7 @@ test in this repository; `NEXT` means required before production.
 | Revocation lookup at verification time | PASS (mock + live DKG fetch) |
 | Live DKG key-binding publish/fetch | PASS (local V10 SWM: 8-quad binding, 6-quad revocation) |
 | Bundle verification against DKG binding | PASS (live local node) |
+| Bundle online seal re-check | PASS (CLI integration test; `--verify-seal`) |
 | Independent DKG root + author attestation verifier | PASS (live KA, 8 quads) |
 | Online SWM fetch through DKG API | PASS (live Base Sepolia + mock) |
 | On-chain KAv10 root / NFT owner check | PASS (live Base Sepolia + mock) |

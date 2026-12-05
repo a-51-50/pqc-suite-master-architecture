@@ -1,6 +1,6 @@
-# Release notes — PQC hardening suite 0.1.3
+# Release notes — PQC hardening suite 0.1.4
 
-Release date: 2026-12-05
+Release date: 2026-12-06
 Status: source release; single-node and two-node Base Sepolia verification
 complete, wide-area multi-host/HSM/FIPS work pending.
 
@@ -8,12 +8,21 @@ complete, wide-area multi-host/HSM/FIPS work pending.
 
 | Project | Repository | Version |
 |---|---|---|
-| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.3 |
-| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.3 |
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.4 |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.4 |
 | TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.2 |
 
 The three projects stay separate: no workspace, no path dependency and
 `publish = false`.
+
+## 0.1.4
+
+- Signer: `bundle-verify-online --verify-seal` recomputes the DKG V10 Merkle
+  root and verifies the EIP-712 author attestation in the same run, with
+  `--author-r/--author-vs` for replicas and repeatable `--private-root`.
+- Added a CLI integration test that drives the real binary against a mock DKG
+  binding, revocation and quad endpoint.
+- Proxy unchanged at 0.1.2.
 
 ## 0.1.3
 
@@ -46,7 +55,7 @@ The three projects stay separate: no workspace, no path dependency and
 
 | Check | Result |
 |---|---|
-| Signer tests | 84 default / 87 with SLH-DSA |
+| Signer tests | 87 default / 90 with SLH-DSA |
 | Proxy tests | 30 active / 1 ignored soak |
 | Master doctor | 76/76 |
 | Clippy `-D warnings` | clean in all three projects |
