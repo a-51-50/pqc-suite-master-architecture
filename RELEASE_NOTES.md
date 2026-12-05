@@ -1,16 +1,16 @@
-# Release notes — PQC hardening suite 0.1.1
+# Release notes — PQC hardening suite 0.1.2
 
 Release date: 2026-12-05
-Status: source release; live Base Sepolia verification complete, external
-multi-node/HSM/FIPS work pending.
+Status: source release; single-node and two-node Base Sepolia verification
+complete, wide-area multi-host/HSM/FIPS work pending.
 
 ## Projects
 
 | Project | Repository | Version |
 |---|---|---|
-| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.1 |
-| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.1 |
-| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.1 |
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.2 |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.2 |
+| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.2 |
 
 The three projects stay separate: no workspace, no path dependency and
 `publish = false`.
