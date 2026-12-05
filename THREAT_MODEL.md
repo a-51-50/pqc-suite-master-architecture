@@ -130,6 +130,19 @@ tamper/downgrade/key-substitution tests, the TLS fallback regression suite, and
 a plan for ACVP/cross-implementation vectors and fuzzing. FIPS 204/205 algorithm
 compliance is not FIPS 140-3 module validation.
 
+### T12. Cross-node verification metadata
+
+A synced DKG replica stores the anchored VM quads but not the publisher's
+`_meta` seal or KA lifecycle metadata. Verifying with externally supplied author
+R/VS trusts that source, and a replica's KA metadata may be absent or stale.
+
+Mitigation: the verifier recomputes the V10 root and EIP-712 digest from the
+signed seal fields, recovers the author from the compact signature, and fails
+closed on mismatch. The fallback VM graph name is derived from the signed seal,
+not from mutable metadata. Operators should obtain R/VS from the publisher or
+another authoritative source and cross-check the on-chain root/owner where
+possible.
+
 ## 4. Residual risk register
 
 | Risk | Status | Owner |
@@ -141,6 +154,7 @@ compliance is not FIPS 140-3 module validation.
 | PQC crates not independently audited | Accepted with pins + tests | Maintainers |
 | Full streaming/SSE proxying absent | Accepted for v0.1 | Proxy maintainers |
 | DKG P2P transport not covered | Out of scope | DKG protocol |
+| Replica `_meta`/KA metadata not replicated | Accepted; R/VS external + root recompute | Operator |
 
 ## 5. Security invariants
 

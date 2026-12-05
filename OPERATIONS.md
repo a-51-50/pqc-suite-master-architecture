@@ -190,7 +190,60 @@ cargo run --release --manifest-path "..\SPEC pqc-tls-proxy-connector — Fail-Cl
 - An invalid certificate is `UPSTREAM_CERT_INVALID`; a missing hybrid group is
   `PQC_HANDSHAKE_REQUIRED`. Do not confuse the two when debugging.
 
-## 8. Test-node hygiene
+## 8. Two-node DKG runbook
+
+Use two separate `DKG_HOME` directories; never point both nodes at one home.
+
+1. Give each home distinct API and P2P ports, and enable LAN addresses when the
+   nodes run on one host or LAN:
+
+```json
+{
+  "apiPort": 19202,
+  "listenPort": 19302,
+  "lanAddressesEnabled": true
+}
+```
+
+2. On Windows, grant the current user full control on a fresh home before the
+   first start. Otherwise RFC-64 owner-only ACL setup fails on `rfc64-sync`:
+
+```powershell
+icacls $home /grant "$env:USERDOMAIN\$env:USERNAME:(OI)(CI)F" /T
+```
+
+3. Start both nodes with `DKG_LAN_ADDRESSES_ENABLED=1`, then connect node2 to
+   node1:
+
+```powershell
+dkg connect "/ip4/127.0.0.1/tcp/19301/p2p/<node1-peer-id>"
+```
+
+4. Subscribe both nodes to the same context graph (on-demand; add `--save` to
+   persist it across restarts):
+
+```powershell
+dkg subscribe "<cg>" --repair
+```
+
+5. Verify a seal from the replica. DKG syncs the anchored VM data but not the
+   publisher `_meta` seal or KA lifecycle metadata, so pass the author compact
+   signature explicitly:
+
+```powershell
+cargo run -- dkg-verify-online --seal .\seal.json --context-graph "<cg>" `
+  --proxy http://127.0.0.1:19202 `
+  --author-r 0x<32-byte-r> --author-vs 0x<32-byte-EIP-2098-vs>
+```
+
+When the replica's metadata endpoint has no KA record, the verifier falls back
+to the seal-derived `_verifiable_memory/{author}/{number}` graph. Expected:
+`valid: true` with the recomputed root, digest and author.
+
+Read-only sync and verification work with unfunded fresh wallets. Publishing
+from a node needs Base Sepolia ETH for gas and testnet TRAC.
+
+## 9. Test-node hygiene
 
 After a local DKG test:
 
@@ -203,7 +256,7 @@ dkg stop
 Do not change or restart the blackbox mainnet node. It is not part of the test
 harness.
 
-## 9. Failure playbook
+## 10. Failure playbook
 
 | Symptom | First check |
 |---|---|
