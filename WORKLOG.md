@@ -14,10 +14,11 @@ the snapshot table and the verification table current, then append a dated entry
 |---|---|---|---|---|
 | `pqc-dkg-signer` | `main` | `a6144e7` | 104 | 82 tests default, 85 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `b3cd36b` | 58 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `fd5abb3` (0.1.1 release) | 79 at release | doctor 76/76 |
+| `pqc-suite-master-architecture` | `main` | `a7d810a` | 82 | doctor 76/76 |
 
-*Signer and proxy SHAs are release snapshots. Master HEAD may advance with
-documentation-only commits; use `git log -1` for the current HEAD.*
+*Signer and proxy SHAs are current code heads; the master SHA is the docs commit
+this snapshot was built from. Release tags are `v0.1.0` and `v0.1.1`; later
+commits are test/verification hardening.*
 
 ## Paused here — next session
 
