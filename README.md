@@ -12,7 +12,8 @@ projects live in sibling folders and are intentionally independent:
 
 The original handoff markdown files are retained as historical inputs. The new
 `ARCHITECTURE.md`, `THREAT_MODEL.md`, `INTEGRATION_CONTRACT.md`, `TEST_MATRIX.md`,
-`OPERATIONS.md` and `DECISIONS/` documents are the normative contract.
+`OPERATIONS.md`, `WORKLOG.md` and `DECISIONS/` documents are the normative
+contract. `WORKLOG.md` is the narrative "what was done / what is blocked" log.
 
 ## Why the original handoff needed correction
 
