@@ -12,18 +12,19 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `cc6558b` | 100 | 78 tests default, 81 with `slh-dsa-128s` |
-| `pqc-tls-proxy-connector` | `main` | `52ea2aa` | 57 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `b021549` (release) | 75 at release | doctor 76/76 |
+| `pqc-dkg-signer` | `main` | `8c1d7b8` | 102 | 78 tests default, 81 with `slh-dsa-128s` |
+| `pqc-tls-proxy-connector` | `main` | `b3cd36b` | 58 | 30 active tests + 1 ignored soak |
+| `pqc-suite-master-architecture` | `main` | `fd5abb3` (0.1.1 release) | 79 at release | doctor 76/76 |
 
 *Signer and proxy SHAs are release snapshots. Master HEAD may advance with
 documentation-only commits; use `git log -1` for the current HEAD.*
 
 ## Paused here — next session
 
-Paused on 2026-12-05 after the 0.1.0 source-release finalization. All locally
-executable scope is complete; remaining items are external or explicitly out of
-scope. No in-flight code and no uncommitted changes are intended.
+Paused on 2026-12-05 after the 0.1.1 source release and live Base Sepolia
+end-to-end verification. All locally executable scope is complete; remaining
+items are external or explicitly out of scope. No in-flight code and no
+uncommitted changes are intended.
 
 Next recommended, in order:
 
