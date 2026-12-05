@@ -12,18 +12,18 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `a6144e7` | 104 | 82 tests default, 85 with `slh-dsa-128s` |
-| `pqc-tls-proxy-connector` | `main` | `b3cd36b` | 58 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `a7d810a` | 82 | doctor 76/76 |
+| `pqc-dkg-signer` | `main` | `3b6089e` (v0.1.2) | 106 | 82 tests default, 85 with `slh-dsa-128s` |
+| `pqc-tls-proxy-connector` | `main` | `d5e1fc6` (v0.1.2) | 59 | 30 active tests + 1 ignored soak |
+| `pqc-suite-master-architecture` | `main` | `b238276` (v0.1.2) | 85 | doctor 76/76 |
 
-*Signer and proxy SHAs are current code heads; the master SHA is the docs commit
-this snapshot was built from. Release tags are `v0.1.0` and `v0.1.1`; later
-commits are test/verification hardening.*
+*SHAs are the tagged v0.1.2 release commits; post-release documentation commits
+may follow on `main`. Tags: `v0.1.0`, `v0.1.1`, `v0.1.2`.*
 
 ## Paused here — next session
 
-Paused on 2026-12-05 after the 0.1.1 source release and live Base Sepolia
-end-to-end verification. All locally executable scope is complete; remaining
+Paused on 2026-12-05 after the 0.1.2 source release, live Base Sepolia
+single- and two-node end-to-end verification. All locally executable scope is
+complete; remaining
 items are external or explicitly out of scope. No in-flight code and no
 uncommitted changes are intended.
 
