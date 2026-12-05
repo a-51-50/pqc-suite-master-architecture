@@ -14,16 +14,17 @@ the snapshot table and the verification table current, then append a dated entry
 |---|---|---|---|---|
 | `pqc-dkg-signer` | `main` | `3b6089e` (v0.1.2) | 106 | 82 tests default, 85 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `d5e1fc6` (v0.1.2) | 59 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `b238276` (v0.1.2) | 85 | doctor 76/76 |
+| `pqc-suite-master-architecture` | `main` | `56e0de5` (v0.1.3) | 87 | doctor 76/76 |
 
-*SHAs are the tagged v0.1.2 release commits; post-release documentation commits
-may follow on `main`. Tags: `v0.1.0`, `v0.1.1`, `v0.1.2`.*
+*SHAs are the tagged release commits; post-release documentation commits may
+follow on `main`. Tags: `v0.1.0`, `v0.1.1`, `v0.1.2`; master-only tooling patch
+`v0.1.3`. Signer and proxy remain at 0.1.2.*
 
 ## Paused here — next session
 
-Paused on 2026-12-05 after the 0.1.2 source release, live Base Sepolia
-single- and two-node end-to-end verification. All locally executable scope is
-complete; remaining
+Paused on 2026-12-05 after the 0.1.3 master tooling patch, 0.1.2 runtime
+release, and live Base Sepolia single- and two-node end-to-end verification.
+All locally executable scope is complete; remaining
 items are external or explicitly out of scope. No in-flight code and no
 uncommitted changes are intended.
 
@@ -373,6 +374,9 @@ both directions opened direct connections.
   published its own KA, and both nodes cross-verified each other's seals. Added
   the seal-derived VM-graph fallback for replicas without KA metadata (82
   default / 85 SLH-DSA tests) and produced a second full live PQC pack.
+- Fixed `scripts/verify.ps1` for Windows PowerShell 5.1 (cargo stderr no longer
+  aborts the gate) and added `-Soak`; the full `-Slow -Soak` gate passes with
+  76/76 checks.
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
