@@ -49,7 +49,8 @@ The three projects stay separate: no workspace, no path dependency and
 | Live on-chain root/owner/created event | pass |
 | Live FreeTSA RFC 3161 + CMS/TSA chain | pass |
 | Full live PQC bundle + signed pack | pass |
-| Two-node DKG sync + replica verification | pass (VM data; author R/VS external) |
+| Two-node DKG sync + replica verification | pass (bidirectional; author R/VS external) |
+| Second live publisher + PQC pack | pass (node2 on Base Sepolia, FreeTSA verified) |
 
 Run the complete local check with:
 

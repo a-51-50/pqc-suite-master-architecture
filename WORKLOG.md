@@ -291,26 +291,36 @@ peer identity, unfunded edge wallets). Both nodes run the testnet network with
 `lanAddressesEnabled` and fixed P2P ports; node2 dialed node1 over loopback and
 both directions opened direct connections.
 
-- Node2 subscribed to `0xEb4a.../rc19-...`; catch-up reached 16/16 peers.
-- Node2 stored both live KAs' VM assertion graphs
-  (`_verifiable_memory/<author>/0` and `/1`), but not the publisher `_meta`
-  seal or KA lifecycle metadata. DKG sync deliberately excludes those control
-  graphs, so a replica cannot resolve the UAL locally.
-- Cross-node verification: quads from node2 plus `authorAttestationR/VS` from
-  node1's `_meta` recomputed root `0x0a4a2551...926a1e`, digest
-  `0xf064d0d4...04f094`, and the expected author.
+- Node2 initially synced read-only with zero ETH/TRAC; it stored both live KAs'
+  VM assertion graphs (`_verifiable_memory/<author>/0` and `/1`), but not the
+  publisher `_meta` seal or KA lifecycle metadata. DKG sync deliberately
+  excludes those control graphs, so a replica cannot resolve the UAL locally.
+- Cross-node verification (node1 -> node2): quads from node2 plus
+  `authorAttestationR/VS` from node1's `_meta` recomputed root
+  `0x0a4a2551...926a1e`, digest `0xf064d0d4...04f094`, and the expected author.
 - Signer change: `dkg-verify-online` now falls back to the seal-derived
   `_verifiable_memory/{author}/{number}` graph when the replica's metadata
-  endpoint has no KA record. With that fallback, node2 verified the live seal
-  end-to-end, using only `--author-r/--author-vs` as external input.
-- Read-only sync and verification worked with zero ETH/TRAC on the replica's
-  fresh wallets; funding is only needed for publishing.
+  endpoint has no KA record.
+- Node2 was then funded (4 x 1000 TRAC from the DKG faucet, 0.0001 ETH from
+  VibeKast) and published its own KA: UAL
+  `did:dkg:base:84532/0x54921fbeeaae7256aca1abcd6777ec5afdc37ee4/0`,
+  tx `0xdb75afebb2838371bd1f82499f640b52db5141ea98e60998403b431eae767b93`,
+  block `67865027`, root `0x4507f394...afa4`, digest `0xa282bb21...24fc`.
+  On-chain root, owner and `KnowledgeAssetCreated` all matched.
+- Node2 verified its own seal end-to-end; node1 synced the new VM graph and
+  cross-verified it using node2's author R/VS.
+- Node2 also produced a full PQC evidence bundle (ML-DSA-65), printable
+  report, signed pack and FreeTSA RFC 3161 timestamp
+  (`2026-12-05T18:27:29Z`) with CMS/TSA verification.
+- The seal's `kav10Address` must be the lifecycle EIP-712 contract
+  (`0x835F...`), not the storage contract; this caused a digest mismatch until
+  corrected and is now documented.
 
 ## Remaining and blocked
 
 | Item | Status | Why / next step |
 |---|---|---|
-| Live remote / multi-node DKG | PARTIAL | Two local nodes sync VM data and cross-verify; wide-area multi-host deployment still needs infrastructure. |
+| Live remote / multi-node DKG | PARTIAL | Two local nodes sync, publish and cross-verify; wide-area multi-host deployment still needs infrastructure. |
 | HSM / PKCS#11 / OS keystore | PARTIAL | Windows DPAPI is implemented and tested. PKCS#11/HSM still needs a PQC-capable token; the encrypted key file remains the portable boundary. |
 | Signed PDF / PAdES | NOT IMPLEMENTED | PAdES is CMS/RSA/ECDSA-oriented; RFC 3161 + HTML report + signed pack is the current evidence format. |
 | Pure-Rust CMS verification | NOT IMPLEMENTED | Deliberately delegated to `openssl ts -verify` with `--tsa-ca`; a full CMS/PKI parser is a separate project. |
@@ -359,9 +369,10 @@ both directions opened direct connections.
   200-block `eth_getLogs` chunk ranges, checksummed `_meta` subject casing and
   direct DKG `Authorization: Bearer` without proxy-token leakage (81 default /
   84 SLH-DSA tests).
-- Stood up a second local DKG V10 node; it synced both live KAs' VM graphs and
-  independently verified the seal. Added the seal-derived VM-graph fallback for
-  replicas without KA metadata (82 default / 85 SLH-DSA tests).
+- Stood up a second local DKG V10 node; it synced both live KAs' VM graphs,
+  published its own KA, and both nodes cross-verified each other's seals. Added
+  the seal-derived VM-graph fallback for replicas without KA metadata (82
+  default / 85 SLH-DSA tests) and produced a second full live PQC pack.
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
