@@ -138,6 +138,9 @@ test in this repository; `NEXT` means required before production.
 | On-chain KAv10 root / NFT owner check | PASS (live Base Sepolia + mock) |
 | `KnowledgeAssetCreated` event replay | PASS (live Base Sepolia + mock `eth_getLogs`) |
 | Full live evidence pack (PQC + FreeTSA) | PASS (bundle, signed pack, CMS/TSA verified) |
+| Two-node direct LAN sync | PASS (node2 synced both live KAs' VM graphs) |
+| Cross-node seal verification on a replica | PASS (node2 quads + node1 author R/VS) |
+| Publisher `_meta` / KA metadata replication | LIMITATION (excluded from DKG sync; verifier takes R/VS and falls back to the seal-derived VM graph) |
 | Evidence report (printable HTML, escaped) | PASS (signed PDF NEXT; RFC 3161 PASS) |
 | Portable evidence pack + manifest hashes | PASS |
 | RFC 3161 timestamp request + reply binding | PASS (optional OpenSSL CMS verification) |

@@ -12,7 +12,7 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `a8b3466` | 103 | 81 tests default, 84 with `slh-dsa-128s` |
+| `pqc-dkg-signer` | `main` | `a6144e7` | 104 | 82 tests default, 85 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `b3cd36b` | 58 | 30 active tests + 1 ignored soak |
 | `pqc-suite-master-architecture` | `main` | `fd5abb3` (0.1.1 release) | 79 at release | doctor 76/76 |
 
@@ -282,11 +282,34 @@ second ABI head slot, public RPC `eth_getLogs` needs 200-block chunks, `_meta`
 subjects preserve the checksummed author casing, and the packed `reservedKaId`
 (not the UAL suffix) is what the EIP-712 digest signs.
 
+## Multi-node sync (2026-12-05)
+
+A second local DKG V10 node was initialized at
+`F:\AI-Storage\dkg\pqc-testnet-home-2` (API `19202`, fixed P2P `19302`, fresh
+peer identity, unfunded edge wallets). Both nodes run the testnet network with
+`lanAddressesEnabled` and fixed P2P ports; node2 dialed node1 over loopback and
+both directions opened direct connections.
+
+- Node2 subscribed to `0xEb4a.../rc19-...`; catch-up reached 16/16 peers.
+- Node2 stored both live KAs' VM assertion graphs
+  (`_verifiable_memory/<author>/0` and `/1`), but not the publisher `_meta`
+  seal or KA lifecycle metadata. DKG sync deliberately excludes those control
+  graphs, so a replica cannot resolve the UAL locally.
+- Cross-node verification: quads from node2 plus `authorAttestationR/VS` from
+  node1's `_meta` recomputed root `0x0a4a2551...926a1e`, digest
+  `0xf064d0d4...04f094`, and the expected author.
+- Signer change: `dkg-verify-online` now falls back to the seal-derived
+  `_verifiable_memory/{author}/{number}` graph when the replica's metadata
+  endpoint has no KA record. With that fallback, node2 verified the live seal
+  end-to-end, using only `--author-r/--author-vs` as external input.
+- Read-only sync and verification worked with zero ETH/TRAC on the replica's
+  fresh wallets; funding is only needed for publishing.
+
 ## Remaining and blocked
 
 | Item | Status | Why / next step |
 |---|---|---|
-| Live remote / multi-node DKG | BLOCKED | A single live Base Sepolia node is verified; a multi-node remote deployment still needs infrastructure and read authority. |
+| Live remote / multi-node DKG | PARTIAL | Two local nodes sync VM data and cross-verify; wide-area multi-host deployment still needs infrastructure. |
 | HSM / PKCS#11 / OS keystore | PARTIAL | Windows DPAPI is implemented and tested. PKCS#11/HSM still needs a PQC-capable token; the encrypted key file remains the portable boundary. |
 | Signed PDF / PAdES | NOT IMPLEMENTED | PAdES is CMS/RSA/ECDSA-oriented; RFC 3161 + HTML report + signed pack is the current evidence format. |
 | Pure-Rust CMS verification | NOT IMPLEMENTED | Deliberately delegated to `openssl ts -verify` with `--tsa-ca`; a full CMS/PKI parser is a separate project. |
@@ -335,6 +358,9 @@ subjects preserve the checksummed author casing, and the packed `reservedKaId`
   200-block `eth_getLogs` chunk ranges, checksummed `_meta` subject casing and
   direct DKG `Authorization: Bearer` without proxy-token leakage (81 default /
   84 SLH-DSA tests).
+- Stood up a second local DKG V10 node; it synced both live KAs' VM graphs and
+  independently verified the seal. Added the seal-derived VM-graph fallback for
+  replicas without KA metadata (82 default / 85 SLH-DSA tests).
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
