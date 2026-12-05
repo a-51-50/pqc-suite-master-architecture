@@ -112,7 +112,7 @@ test in this repository; `NEXT` means required before production.
 | SSE sustained backpressure soak | PASS (64 MiB paused reader, 16 MiB bound) |
 | HTTP/2 upstream via ALPN | PASS (h2 + http/1.1 fallback) |
 | DKG async job round-trip | PASS (202 + job status via proxy) |
-| Live DKG V10 integration | NEXT |
+| Live DKG V10 integration | PARTIAL (testnet home configured; ETH gas pending) |
 | Load/soak test | PASS (32 concurrent + 60 s/4-worker soak) |
 | Audit log + metrics assertions | PASS (optional audit; status/duration/byte counters) |
 
@@ -123,7 +123,7 @@ test in this repository; `NEXT` means required before production.
 | DKG finalize -> signer -> companion proof -> verify | PASS (mock + live local node) |
 | Companion KA create/write/finalize/share | PASS (mock + live local node) |
 | Companion KA SWM fetch | PASS (live local node) |
-| Companion KA VM publish | BLOCKED by local mock-chain publisher signer; NEXT on funded EVM testnet |
+| Companion KA VM publish | PARTIAL: testnet wallets have TRAC; Base Sepolia gas ETH pending |
 | On-chain companion root + created-event check | PASS (mock JSON-RPC; live NEXT) |
 | Author-wallet key-binding attestation | PASS (artifact + mock + live DKG fetch) |
 | Revocation lookup at verification time | PASS (mock + live DKG fetch) |

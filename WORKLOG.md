@@ -237,11 +237,35 @@ cd "..\OriginTrail & Umanitek PQC Hardening Suite - Master Architecture"
 cargo run -- --root .. --run-tests
 ```
 
+## Base Sepolia testnet setup (2026-12-05)
+
+A fresh DKG home was initialized without touching the blackbox node or the mock
+home:
+
+- `DKG_HOME`: `F:\AI-Storage\dkg\pqc-testnet-home` (outside the repos)
+- network: DKG V10 Base Testnet, RPC `https://sepolia.base.org`,
+  chain `base:84532`, hub `0xC056e67Da4F51377Ad1B01f50F655fFdcCD809F6`
+- API port `19201`, auth enabled, auto-update disabled
+- wallets:
+  - admin `0x859072BC1B7F39649B35922a392D6E0ed3BD044A`
+  - primary `0xc2F9478f1F7d6eE2fa2bA21430B0b5B1500c6453`
+  - pool #2 `0xe1564127BC48c52C2FA51ec3ab40707cC85025dD`
+  - pool #3 `0xC8e6575EC7e4cb3f93807382D6e769b96da11a4B`
+
+Faucet result: 3 × 1000 TRAC, **0 ETH**. The DKG faucet's native transfer failed
+because its gas wallet held `0.000883` ETH and needed `0.00100055`; one wallet
+also missed TRAC because of a nonce race. This is a faucet-liquidity issue, not
+a configuration error.
+
+Next: fund the primary operational wallet with a small amount of Base Sepolia
+ETH (0.0001-0.001), then `dkg start` in that home, publish/finalize a KA, run the
+VM mint and `dkg-verify-onchain`.
+
 ## Remaining and blocked
 
 | Item | Status | Why / next step |
 |---|---|---|
-| Funded Base Sepolia/testnet + VM mint | BLOCKED | Needs a funded publisher wallet and live RPC; local mock chain lacks a valid publisher signer. |
+| Funded Base Sepolia/testnet + VM mint | PARTIAL | Testnet home configured and 3 × 1000 TRAC funded; gas ETH is pending. DKG faucet ETH wallet was short by ~0.00012 ETH. Fund the primary wallet and retry. |
 | Live remote / multi-node DKG | BLOCKED | Needs a reachable DKG V10 deployment with read authority; the blackbox node must not be touched. |
 | HSM / PKCS#11 / OS keystore | PARTIAL | Windows DPAPI is implemented and tested. PKCS#11/HSM still needs a PQC-capable token; the encrypted key file remains the portable boundary. |
 | Signed PDF / PAdES | NOT IMPLEMENTED | PAdES is CMS/RSA/ECDSA-oriented; RFC 3161 + HTML report + signed pack is the current evidence format. |
