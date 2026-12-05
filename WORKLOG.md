@@ -14,10 +14,10 @@ the snapshot table and the verification table current, then append a dated entry
 |---|---|---|---|---|
 | `pqc-dkg-signer` | `main` | `0072992` | 99 | 78 tests default, 81 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `52ea2aa` | 57 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `aac703c` | 74 | doctor 76/76 |
+| `pqc-suite-master-architecture` | `main` | `b021549` (release) | 75 at release | doctor 76/76 |
 
-*The commit that updates this `WORKLOG.md` comes after the snapshot above; use
-`git log -1` for the current HEAD.*
+*Signer and proxy SHAs are release snapshots. Master HEAD may advance with
+documentation-only commits; use `git log -1` for the current HEAD.*
 
 ## Paused here — next session
 
