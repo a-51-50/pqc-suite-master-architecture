@@ -36,7 +36,7 @@ The three projects stay separate: no workspace, no path dependency and
 
 | Check | Result |
 |---|---|
-| Signer tests | 78 default / 81 with SLH-DSA |
+| Signer tests | 81 default / 84 with SLH-DSA |
 | Proxy tests | 30 active / 1 ignored soak |
 | Master doctor | 76/76 |
 | Clippy `-D warnings` | clean in all three projects |

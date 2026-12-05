@@ -62,6 +62,10 @@ test in this repository; `NEXT` means required before production.
 | EIP-712 AuthorAttestation digest | PASS (ethers v6 vector) |
 | Compact author signature recovery | PASS |
 | SWM quads + `_meta` seal fetch | PASS (mock + live Base Sepolia) |
+| `_meta` checksum author casing | PASS (regression test) |
+| Direct DKG `Authorization: Bearer` | PASS (regression test; no proxy-token leakage) |
+| Multi-root `getMerkleRoots` tuple stack | PASS (regression test + live Base Sepolia) |
+| 200-block `eth_getLogs` chunking | PASS (regression test + live Base Sepolia) |
 | Live KA seal verification | PASS (8-quad wallet-binding KA; live Base Sepolia KA /1) |
 | Online SWM graph read on mock chain | PASS on live Base Sepolia; documented mock-chain authority limit |
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |

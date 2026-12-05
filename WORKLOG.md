@@ -12,7 +12,7 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `8c1d7b8` | 102 | 78 tests default, 81 with `slh-dsa-128s` |
+| `pqc-dkg-signer` | `main` | `a8b3466` | 103 | 81 tests default, 84 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `b3cd36b` | 58 | 30 active tests + 1 ignored soak |
 | `pqc-suite-master-architecture` | `main` | `fd5abb3` (0.1.1 release) | 79 at release | doctor 76/76 |
 
@@ -331,6 +331,10 @@ subjects preserve the checksummed author casing, and the packed `reservedKaId`
 - Fixed the live findings: `getMerkleRoots` tuple array, created-event ABI head,
   200-block log chunks, `_meta` author casing, packed `reservedKaId`, direct DKG
   bearer auth and VM assertion graph scoping.
+- Added regression tests for the live findings: multi-root tuple decoding,
+  200-block `eth_getLogs` chunk ranges, checksummed `_meta` subject casing and
+  direct DKG `Authorization: Bearer` without proxy-token leakage (81 default /
+  84 SLH-DSA tests).
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
