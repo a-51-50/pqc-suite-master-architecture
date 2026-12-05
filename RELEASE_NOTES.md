@@ -9,21 +9,21 @@ complete, wide-area multi-host/HSM/FIPS work pending.
 | Project | Repository | Version |
 |---|---|---|
 | Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.3 |
-| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.2 |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.3 |
 | TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.2 |
 
 The three projects stay separate: no workspace, no path dependency and
 `publish = false`.
 
-## 0.1.3 patch
+## 0.1.3
 
-Master-only tooling patch; the signer and proxy runtimes are unchanged at
-0.1.2.
-
-- `scripts/verify.ps1` now works under Windows PowerShell 5.1. Cargo progress
-  on stderr no longer aborts the gate, and each step's exit code is checked
-  explicitly.
-- Added `-Soak` to include the ignored 30 s proxy soak in the release gate.
+- Master: `scripts/verify.ps1` now works under Windows PowerShell 5.1, and
+  `-Soak` includes the 30 s proxy soak in the release gate.
+- Signer: upgraded `k256` to 0.14 (`crypto-bigint` 0.7.11) for
+  RUSTSEC-2026-0387, disabled the test-only `pqcrypto-mldsa` AVX2/NEON features
+  for RUSTSEC-2026-0586, added `.cargo/audit.toml` and deterministic high-S
+  rejection tests.
+- Proxy unchanged at 0.1.2.
 
 ## Included
 
@@ -46,10 +46,11 @@ Master-only tooling patch; the signer and proxy runtimes are unchanged at
 
 | Check | Result |
 |---|---|
-| Signer tests | 82 default / 85 with SLH-DSA |
+| Signer tests | 84 default / 87 with SLH-DSA |
 | Proxy tests | 30 active / 1 ignored soak |
 | Master doctor | 76/76 |
 | Clippy `-D warnings` | clean in all three projects |
+| Cargo audit | 0 vulnerabilities (one dev-only advisory documented) |
 | OpenSSL 3.5.5 RFC 3161 interop | pass |
 | mTLS CRL hot reload | pass |
 | SSE backpressure soak | pass (64 MiB stream, 16 MiB bound) |

@@ -71,6 +71,10 @@ test in this repository; `NEXT` means required before production.
 | SLH-DSA-128s sign/verify | PASS (feature-gated, ~30 s) |
 | Merkle order/duplicate invariance | PASS |
 | uint256 / reservedKaId boundaries | PASS |
+| High-S signature rejection | PASS (wallet + compact author) |
+| `k256` / `crypto-bigint` advisory | PASS (k256 0.14, crypto-bigint 0.7.11) |
+| `pqcrypto-mldsa` dev advisory | MITIGATED (test-only; AVX2/NEON disabled) |
+| `cargo audit` (signer + proxy) | PASS (0 vulnerabilities; unmaintained warnings documented) |
 | NIST ACVP ML-DSA-65 vectors | PASS (keyGen, det+random sigGen, sigVer) |
 | SLH-DSA ACVP keyGen + sigVer | PASS (feature-gated; sigGen omitted for cost) |
 | Cross-implementation ML-DSA-65 (RustCrypto) | PASS (keygen + signatures both directions) |
