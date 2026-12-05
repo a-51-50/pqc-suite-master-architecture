@@ -1,4 +1,4 @@
-# Release notes — PQC hardening suite 0.1.2
+# Release notes — PQC hardening suite 0.1.3
 
 Release date: 2026-12-05
 Status: source release; single-node and two-node Base Sepolia verification
@@ -8,12 +8,22 @@ complete, wide-area multi-host/HSM/FIPS work pending.
 
 | Project | Repository | Version |
 |---|---|---|
-| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.2 |
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.3 |
 | DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.2 |
 | TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.2 |
 
 The three projects stay separate: no workspace, no path dependency and
 `publish = false`.
+
+## 0.1.3 patch
+
+Master-only tooling patch; the signer and proxy runtimes are unchanged at
+0.1.2.
+
+- `scripts/verify.ps1` now works under Windows PowerShell 5.1. Cargo progress
+  on stderr no longer aborts the gate, and each step's exit code is checked
+  explicitly.
+- Added `-Soak` to include the ignored 30 s proxy soak in the release gate.
 
 ## Included
 
@@ -58,6 +68,8 @@ Run the complete local check with:
 .\scripts\verify.ps1
 # include the slow SLH-DSA suite:
 .\scripts\verify.ps1 -Slow
+# include the slow suite and the 30 s proxy soak:
+.\scripts\verify.ps1 -Slow -Soak
 ```
 
 ## External blockers
