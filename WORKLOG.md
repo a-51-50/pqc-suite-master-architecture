@@ -12,19 +12,20 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `7aa9056` (v0.1.3) | 107 | 84 tests default, 87 with `slh-dsa-128s` |
+| `pqc-dkg-signer` | `main` | `3fafc28` (v0.1.4) | 109 | 87 tests default, 90 with `slh-dsa-128s` |
 | `pqc-tls-proxy-connector` | `main` | `d5e1fc6` (v0.1.2) | 59 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `56e0de5` (v0.1.3) | 87 | doctor 76/76 |
+| `pqc-suite-master-architecture` | `main` | `2714759` (v0.1.4) | 91 | doctor 76/76 |
 
 *SHAs are the tagged release commits; post-release documentation commits may
-follow on `main`. Tags: `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.1.3`. Signer and
-master are at 0.1.3; the proxy remains at 0.1.2.*
+follow on `main`. Tags: `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.1.3`, `v0.1.4`.
+Signer and master are at 0.1.4; the proxy remains at 0.1.2.*
 
 ## Paused here — next session
 
-Paused on 2026-12-05 after the 0.1.3 signer security release, master tooling
-patch, and live Base Sepolia single- and two-node end-to-end verification.
-All locally executable scope is complete; remaining
+Paused on 2026-12-06 after the 0.1.4 bundle seal-verification release, signer
+security patch, master tooling patch, and live Base Sepolia single- and
+two-node end-to-end verification. All locally executable scope is complete;
+remaining
 items are external or explicitly out of scope. No in-flight code and no
 uncommitted changes are intended.
 
@@ -327,7 +328,7 @@ both directions opened direct connections.
 | Pure-Rust CMS verification | NOT IMPLEMENTED | Deliberately delegated to `openssl ts -verify` with `--tsa-ca`; a full CMS/PKI parser is a separate project. |
 | FIPS 140-3 validation | NOT CLAIMED | Implemented algorithms are FIPS 204/205, but this is not a validated module. |
 | mTLS CA subject change without restart | LIMITED | Root hints are fixed at startup; CRL rotation and same-subject CA renewal are hot. |
-| DKG root/author re-check in `bundle-verify-online` | PARTIAL | Online bundle verification checks the DKG binding/revocation; independent root/on-chain checks are separate commands. |
+| DKG root/author re-check in `bundle-verify-online` | PASS | `--verify-seal` recomputes the V10 root and author attestation; the on-chain root/owner check remains a separate command. |
 
 ## Chronological log
 
@@ -381,6 +382,12 @@ both directions opened direct connections.
   RUSTSEC-2026-0387, disabled the test-only `pqcrypto-mldsa` AVX2/NEON features
   for RUSTSEC-2026-0586, and added high-S rejection tests (84 default / 87
   SLH-DSA).
+- Closed the `bundle-verify-online` root/author gap: `--verify-seal` now
+  recomputes the V10 root and author attestation, with a CLI integration test
+  against a mock DKG (87 default / 90 SLH-DSA).
+- Built and smoke-tested release binaries with LTO/`panic=abort`; release
+  `dkg-verify` and `dkg-verify-onchain` passed against live node2 data and
+  Base Sepolia.
 - Updated the test matrix, operations, security docs and doctor markers.
 
 ## Documentation map
