@@ -12,22 +12,20 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `3fafc28` (v0.1.4) | 109 | 87 tests default, 90 with `slh-dsa-128s` |
-| `pqc-tls-proxy-connector` | `main` | `d5e1fc6` (v0.1.2) | 59 | 30 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `2714759` (v0.1.4) | 91 | doctor 76/76 |
+| `pqc-dkg-signer` | `main` | `d3a31f4` (v0.1.5) | 111 | 89 tests default, 92 with `slh-dsa-128s` |
+| `pqc-tls-proxy-connector` | `main` | `ec50a34` (v0.1.3) | 61 | 32 active tests + 1 ignored soak |
+| `pqc-suite-master-architecture` | `main` | `90a115c` (v0.1.5) | 94 | doctor 76/76 |
 
 *SHAs are the tagged release commits; post-release documentation commits may
-follow on `main`. Tags: `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.1.3`, `v0.1.4`.
-Signer and master are at 0.1.4; the proxy remains at 0.1.2.*
+follow on `main`. Tags: `v0.1.0`–`v0.1.5`. Signer and master are at 0.1.5; the
+proxy is at 0.1.3.*
 
 ## Paused here — next session
 
-Paused on 2026-12-06 after the 0.1.4 bundle seal-verification release, signer
-security patch, master tooling patch, and live Base Sepolia single- and
-two-node end-to-end verification. The implementation is complete, but an
-independent review found handoff blockers (H1 `_meta` casing, H2/H3 docs, H4
-audit gate, M6/M7); see the handoff plan. No in-flight code and no uncommitted
-changes are intended.
+Paused on 2026-12-07 after the 0.1.5 handoff-review remediation release: the
+security, chain-scope, event-author, revocation-order and proxy hardening
+findings are closed. Remaining work is the low-priority sweep, HANDOFF package,
+final independent re-review, and external team items.
 
 Next recommended, in order:
 
@@ -392,6 +390,20 @@ both directions opened direct connections.
   `dkg-verify` and `dkg-verify-onchain` passed against live node2 data and
   Base Sepolia.
 - Updated the test matrix, operations, security docs and doctor markers.
+
+### 2026-12-07
+
+- Independent read-only review found handoff blockers. Fixed the `_meta`
+  case-insensitive fallback in the default `bundle-verify-online --verify-seal`
+  path, corrected the integration contract to keccak256, and reconciled the
+  master status documents with the live Base Sepolia evidence.
+- Enforced key-binding `chainId` against the seal, separated the on-chain event
+  author from the NFT owner, and selected the latest signed revocation.
+- Added `verify.ps1 -Audit` and CI audit jobs. Hardened the proxy: authentication
+  before the shared rate limit with a separate failure bucket, dot-segment path
+  rejection, mTLS graceful drain and `UPSTREAM_RESPONSE_TOO_LARGE`.
+- Released signer/master 0.1.5 and proxy 0.1.3. Tests: signer 89 default / 92
+  SLH-DSA, proxy 32 active + soak, doctor 76/76, cargo audit clean.
 
 ## Documentation map
 
