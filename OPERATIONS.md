@@ -181,7 +181,7 @@ revocation flow above.
 ```powershell
 $env:DKG_BEARER_TOKEN = "<scoped-token>"
 $env:DKG_PQC_PROXY_CLIENT_TOKEN = "<local-client-token>"
-cargo run --release --manifest-path "..\SPEC pqc-tls-proxy-connector — Fail-Closed Hibridni TLS 1.3 & DKG Konektor\Cargo.toml" -- `
+cargo run --release --manifest-path "..\pqc-tls-proxy-connector\Cargo.toml" -- `
   --upstream https://<dkg-node>:9200 `
   --upstream-spki-sha256 <pin> `
   --rate-limit-per-minute 600 --audit-log

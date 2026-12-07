@@ -18,12 +18,29 @@ if ($Audit -and -not (Get-Command cargo-audit -ErrorAction SilentlyContinue)) {
     throw 'cargo-audit is not installed; run: cargo install cargo-audit --locked'
 }
 
+function Find-CrateDir {
+    param(
+        [string]$RootDir,
+        [string]$PackageName
+    )
+    foreach ($dir in Get-ChildItem -LiteralPath $RootDir -Directory) {
+        $manifest = Join-Path $dir.FullName 'Cargo.toml'
+        if (Test-Path -LiteralPath $manifest) {
+            $match = Select-String -LiteralPath $manifest -Pattern "^\s*name\s*=\s*`"$PackageName`"" -Quiet -ErrorAction SilentlyContinue
+            if ($match) {
+                return $dir.FullName
+            }
+        }
+    }
+    return $null
+}
+
 $master = (Resolve-Path (Join-Path $PSScriptRoot '..') -ErrorAction Stop).Path
 $root = Split-Path -Parent $master
-$signer = (Get-ChildItem $root -Directory | Where-Object { $_.Name -like 'SPEC pqc-dkg-signer*' } | Select-Object -First 1).FullName
-$proxy = (Get-ChildItem $root -Directory | Where-Object { $_.Name -like 'SPEC pqc-tls-proxy-connector*' } | Select-Object -First 1).FullName
+$signer = Find-CrateDir -RootDir $root -PackageName 'pqc-dkg-signer'
+$proxy = Find-CrateDir -RootDir $root -PackageName 'pqc-tls-proxy-connector'
 if (-not $signer -or -not $proxy) {
-    throw "Could not locate the signer and proxy directories under $root"
+    throw "Could not locate pqc-dkg-signer and pqc-tls-proxy-connector sibling repositories under $root"
 }
 
 function Invoke-Step {

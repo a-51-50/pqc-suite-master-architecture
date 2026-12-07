@@ -86,15 +86,10 @@ Both authors produced ML-DSA-65 bundles, printable reports, signed evidence
 packs and FreeTSA RFC 3161 timestamps with CMS/TSA verification. Node2 synced
 node1's assets and node1 synced node2's asset; both directions were verified.
 
-Artifacts are outside the repositories at:
-
-```text
-F:\AI-Storage\dkg\pqc-live-artifacts
-```
-
-They include seals, proofs, trust stores, bundles, packs, `.tsr` timestamps,
-FreeTSA CA and the node2 VM quads. Private keys and proxy tokens were deleted
-after the test.
+Public evidence artifacts (`pqc-live-artifacts`) are stored outside the
+repositories and can be shared as a separate archive on request. They include
+seals, proofs, trust stores, bundles, packs, `.tsr` timestamps, FreeTSA CA and
+the node2 VM quads. Private keys and proxy tokens were deleted after the test.
 
 ## DKG integration findings
 

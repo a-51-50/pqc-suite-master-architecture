@@ -179,11 +179,11 @@ test in this repository; `NEXT` means required before production.
 cargo run -- --root .. --run-tests
 
 # signer
-cd "..\SPEC pqc-dkg-signer — Hibridni PQC omotač za OriginTrail Knowledge Assets"
+cd "..\pqc-dkg-signer"
 cargo test
 cargo test --features slh-dsa-128s
 
 # proxy
-cd "..\SPEC pqc-tls-proxy-connector — Fail-Closed Hibridni TLS 1.3 & DKG Konektor"
+cd "..\pqc-tls-proxy-connector"
 cargo test
 ```

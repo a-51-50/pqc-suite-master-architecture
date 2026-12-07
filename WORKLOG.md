@@ -217,7 +217,7 @@ $env:PATH = 'C:\Program Files\NASM;' + $env:PATH
 Signer:
 
 ```powershell
-cd "..\SPEC pqc-dkg-signer — Hibridni PQC omotač za OriginTrail Knowledge Assets"
+cd "..\pqc-dkg-signer"
 cargo test
 cargo test --features slh-dsa-128s
 cargo clippy --all-targets -- -D warnings
@@ -226,7 +226,7 @@ cargo clippy --all-targets -- -D warnings
 Proxy:
 
 ```powershell
-cd "..\SPEC pqc-tls-proxy-connector — Fail-Closed Hibridni TLS 1.3 & DKG Konektor"
+cd "..\pqc-tls-proxy-connector"
 cargo test
 $env:PQC_PROXY_SOAK_SECS = "60"
 $env:PQC_PROXY_SOAK_WORKERS = "4"
@@ -237,7 +237,7 @@ cargo clippy --all-targets -- -D warnings
 Master doctor:
 
 ```powershell
-cd "..\OriginTrail & Umanitek PQC Hardening Suite - Master Architecture"
+cd "..\pqc-suite-master-architecture"
 cargo run -- --root .. --run-tests
 ```
 
@@ -246,7 +246,7 @@ cargo run -- --root .. --run-tests
 A fresh DKG home was initialized without touching the blackbox node or the mock
 home:
 
-- `DKG_HOME`: `F:\AI-Storage\dkg\pqc-testnet-home` (outside the repos)
+- `DKG_HOME`: `<external-storage>/dkg/pqc-testnet-home` (outside the repos)
 - network: DKG V10 Base Testnet, RPC `https://sepolia.base.org`,
   chain `base:84532`, hub `0xC056e67Da4F51377Ad1B01f50F655fFdcCD809F6`
 - API port `19201`, auth enabled, auto-update disabled
@@ -287,8 +287,8 @@ subjects preserve the checksummed author casing, and the packed `reservedKaId`
 
 ## Multi-node sync (2026-12-05)
 
-A second local DKG V10 node was initialized at
-`F:\AI-Storage\dkg\pqc-testnet-home-2` (API `19202`, fixed P2P `19302`, fresh
+A second local DKG V10 node was initialized in a separate external home directory
+(`pqc-testnet-home-2`, API `19202`, fixed P2P `19302`, fresh
 peer identity, unfunded edge wallets). Both nodes run the testnet network with
 `lanAddressesEnabled` and fixed P2P ports; node2 dialed node1 over loopback and
 both directions opened direct connections.

@@ -6,15 +6,14 @@ projects live in sibling folders and are intentionally independent:
 
 | Project | Folder | Runtime role |
 |---|---|---|
-| `pqc-suite-doctor` | this folder | Architecture docs + conformance checker |
-| `pqc-dkg-signer` | `../SPEC pqc-dkg-signer — Hibridni PQC omotač za OriginTrail Knowledge Assets` | DKG-native PQC seal attestations |
-| `pqc-tls-proxy-connector` | `../SPEC pqc-tls-proxy-connector — Fail-Closed Hibridni TLS 1.3 & DKG Konektor` | Fail-closed hybrid TLS 1.3 reverse proxy |
+| `pqc-suite-doctor` | this folder (`pqc-suite-master-architecture`) | Architecture docs + conformance checker |
+| `pqc-dkg-signer` | `../pqc-dkg-signer` | DKG-native PQC seal attestations |
+| `pqc-tls-proxy-connector` | `../pqc-tls-proxy-connector` | Fail-closed hybrid TLS 1.3 reverse proxy |
 
-The original handoff markdown files are retained as historical inputs. The new
-`ARCHITECTURE.md`, `THREAT_MODEL.md`, `INTEGRATION_CONTRACT.md`, `TEST_MATRIX.md`,
-`OPERATIONS.md`, `WORKLOG.md`, `RELEASE_NOTES.md` and `DECISIONS/` documents are
-the normative contract. `WORKLOG.md` is the narrative "what was done / what is
-blocked" log; `RELEASE_NOTES.md` is the current handoff snapshot.
+The `ARCHITECTURE.md`, `THREAT_MODEL.md`, `INTEGRATION_CONTRACT.md`, `TEST_MATRIX.md`,
+`OPERATIONS.md`, `WORKLOG.md`, `RELEASE_NOTES.md`, `HANDOFF.md` and `DECISIONS/` documents are
+the normative contract. `WORKLOG.md` is the narrative engineering log; `RELEASE_NOTES.md` and
+`HANDOFF.md` provide the current release and handoff snapshot.
 
 ## Why the original handoff needed correction
 
