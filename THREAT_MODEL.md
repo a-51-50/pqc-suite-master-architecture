@@ -152,7 +152,7 @@ possible.
 | CDN terminates TLS before origin | Deployment-specific | Operator |
 | Trust store is a local file | Accepted for v0.1 | Operator |
 | PQC crates not independently audited | Accepted with pins + tests | Maintainers |
-| Full streaming/SSE proxying absent | Accepted for v0.1 | Proxy maintainers |
+| WebSocket proxying absent | Accepted for v0.1 | Proxy maintainers |
 | DKG P2P transport not covered | Out of scope | DKG protocol |
 | Replica `_meta`/KA metadata not replicated | Accepted; R/VS external + root recompute | Operator |
 

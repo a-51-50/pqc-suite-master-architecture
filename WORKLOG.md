@@ -24,18 +24,20 @@ Signer and master are at 0.1.4; the proxy remains at 0.1.2.*
 
 Paused on 2026-12-06 after the 0.1.4 bundle seal-verification release, signer
 security patch, master tooling patch, and live Base Sepolia single- and
-two-node end-to-end verification. All locally executable scope is complete;
-remaining
-items are external or explicitly out of scope. No in-flight code and no
-uncommitted changes are intended.
+two-node end-to-end verification. The implementation is complete, but an
+independent review found handoff blockers (H1 `_meta` casing, H2/H3 docs, H4
+audit gate, M6/M7); see the handoff plan. No in-flight code and no uncommitted
+changes are intended.
 
 Next recommended, in order:
 
-1. **PKCS#11 / HSM** — Windows DPAPI is done; a PQC-capable token is still
+1. Close the handoff blockers: H1, H2/H3, H4, M6/M7, then a final re-review.
+2. Proxy hardening: mTLS graceful drain, rate-limit ordering and path allowlist.
+3. **PKCS#11 / HSM** — Windows DPAPI is done; a PQC-capable token is still
    needed for the hardware boundary.
-2. External items only when resources exist: funded testnet/VM mint, live
-   remote/multi-node DKG, FIPS validation.
-3. Signed PDF/PAdES remains deliberately out of scope; RFC 3161, the HTML report
+4. External items only when resources exist: wide-area multi-host DKG and FIPS
+   validation.
+5. Signed PDF/PAdES remains deliberately out of scope; RFC 3161, the HTML report
    and the signed evidence pack are the current evidence format.
 
 All three repositories are independent, marked `publish = false`, and have no
@@ -55,7 +57,7 @@ on `127.0.0.1:9320` were not modified.
   timestamp is detached and why CMS verification is delegated to OpenSSL.
 - `pqc-suite-doctor` checks the file layout, security markers, docs, Rust
   manifests, fuzz harness, mTLS/CRL code, pack/timestamp code and separation.
-  With `--run-tests` it runs both Rust test suites. Current result: 70/70.
+  With `--run-tests` it runs both Rust test suites. Current result: 76/76.
 - The doctor is the pre-handoff gate; the test matrix is the status contract.
 
 ### `pqc-dkg-signer`
@@ -106,8 +108,9 @@ on `127.0.0.1:9320` were not modified.
 
 - Plain EVM JSON-RPC only: `eth_chainId`, `getMerkleRoots`, `ownerOf`,
   `eth_getLogs`.
-- Checks root, NFT owner and replays `KnowledgeAssetCreated`; covered by a mock
-  JSON-RPC test. A funded testnet deployment remains outstanding.
+- Checks root, NFT owner and replays `KnowledgeAssetCreated`; verified live on
+  Base Sepolia for two KAs, with mock JSON-RPC tests covering malformed and
+  edge-case responses.
 
 **Evidence artifacts**
 

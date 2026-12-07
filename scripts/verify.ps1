@@ -1,6 +1,7 @@
 param(
     [switch]$Slow,
-    [switch]$Soak
+    [switch]$Soak,
+    [switch]$Audit
 )
 
 # Windows PowerShell 5.1 turns native-command stderr into a terminating error
@@ -12,6 +13,9 @@ $env:PATH = 'C:\Program Files\NASM;' + $env:PATH
 
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
     throw 'cargo was not found on PATH'
+}
+if ($Audit -and -not (Get-Command cargo-audit -ErrorAction SilentlyContinue)) {
+    throw 'cargo-audit is not installed; run: cargo install cargo-audit --locked'
 }
 
 $master = (Resolve-Path (Join-Path $PSScriptRoot '..') -ErrorAction Stop).Path
@@ -64,6 +68,10 @@ Invoke-Step $proxy 'proxy clippy' { cargo clippy --locked --all-targets -- -D wa
 Invoke-Step $proxy 'proxy tests' { cargo test --locked }
 if ($Soak) {
     Invoke-Step $proxy 'proxy soak' { cargo test --locked soak_proxy_requests -- --ignored --nocapture }
+}
+if ($Audit) {
+    Invoke-Step $signer 'signer audit' { cargo audit --file Cargo.lock }
+    Invoke-Step $proxy 'proxy audit' { cargo audit --file Cargo.lock }
 }
 
 Invoke-Step $master 'master fmt' { cargo fmt --all -- --check }

@@ -28,8 +28,9 @@ Reports about the doctor should include the failing check id and the exact
 - The doctor is a conformance smoke test, not a formal audit.
 - The architecture assumes the DKG node, proxy and signer are operated by
   trusted parties; see `THREAT_MODEL.md`.
-- On-chain verification is mock-tested but has not yet run against a funded
-  testnet deployment.
+- On-chain verification has been run against Base Sepolia for live KAs: root,
+  NFT owner and `KnowledgeAssetCreated` event checks pass. The event scan is
+  bounded to 200-block `eth_getLogs` chunks.
 - No FIPS 140-3 validation is claimed for the suite.
 
 ## Response

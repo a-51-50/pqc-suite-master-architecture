@@ -69,9 +69,10 @@ must be bound to the DKG author:
 - **v0.1:** an explicit `TrustStore` maps `authorAddress + keyId + profile` to a
   public key, validity window and revocation flag. The verifier requires this
   binding by default.
-- **Next:** publish a `PqcKeyBinding` Knowledge Asset signed by the DKG author
-  wallet, or a transparency-log entry. The binding should contain the key ID,
-  public-key hash, profile, valid-from/valid-until and revocation reference.
+- **Implemented:** a wallet-signed `PqcKeyBinding` Knowledge Asset, with signed
+  revocation and rotation, is published to DKG shared memory and fetched back
+  for verification. The binding contains the key ID, public-key hash, profile,
+  validity window and revocation reference.
 - **Long term:** a DKG protocol extension can carry the PQC signature next to the
   EIP-712 seal in `_meta`, but this requires DKG team coordination.
 
@@ -126,6 +127,6 @@ explicit `--allow-unbound` flag and is not suitable for evidence.
 - DKG node-to-node libp2p transport.
 - On-chain wallet/NFT post-quantum migration.
 - Data-at-rest encryption.
-- Streaming/SSE proxying.
+- Upstream WebSocket proxying.
 - A replacement for the existing DKG MCP server.
 - FIPS 140-3 validation claims.

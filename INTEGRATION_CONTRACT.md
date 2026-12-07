@@ -117,10 +117,10 @@ Agent / MCP
 
 `bundle-publish` verifies the bundle before the first network call and uses the
 local proxy for hybrid TLS and DKG bearer auth. It has been exercised against a
-local DKG V10 node through the proxy: create, write, finalize and share passed,
-and the six companion quads were queryable in SWM. That node's mock-chain
-publisher signer blocked the final VM mint, so the live run used `--stage-only`.
-A funded EVM testnet node is still required for the VM/on-chain step.
+local DKG V10 node and Base Sepolia through the proxy: create, write, finalize,
+share and VM publish passed for two KAs; the companion quads were queryable in
+SWM/VM and the on-chain root, owner and `KnowledgeAssetCreated` event checks
+passed. A second local node synced and cross-verified the same assets.
 
 The proxy forwards these calls and the DKG bearer token. It does not reorder the
 lifecycle and does not sign assets.
@@ -156,11 +156,11 @@ the KA's `assertionGraph`, fetches SWM quads and reads the seal signature from
 
 Still open on the independent-verifier track:
 
-- live validation against a funded testnet deployment; the root/owner reader and
-  `KnowledgeAssetCreated` event replay are currently covered by mock JSON-RPC
-  tests;
 - full XSD value-space canonicalization for arbitrary non-store-canonical terms;
-- private-subtree reconstruction (private roots must currently be supplied).
+- private-subtree reconstruction (private roots must currently be supplied);
+- a synced DKG replica does not receive the publisher `_meta` seal or KA
+  lifecycle metadata; the verifier therefore accepts explicit author R/VS and
+  falls back to the seal-derived VM graph.
 
 ## 6. Key binding contract
 
@@ -285,6 +285,6 @@ root of trust.
   `(contextGraphId, merkleRoot, author, schemeVersion)` tuple.
 - DKG may stop binding `contextGraphId` in EIP-712; the PQC envelope still binds
   it explicitly for replay scope.
-- The DKG Merkle root uses SHA-256, so content-collision security is 128-bit even
-  when ML-DSA-65 is category 3. Document this rather than claiming 192-bit
-  content integrity.
+- The DKG Merkle root uses **keccak256**, not SHA-256. Treat hash collision
+  security as ~128-bit classical and do not claim 192-bit content integrity
+  merely because ML-DSA-65 is category 3.

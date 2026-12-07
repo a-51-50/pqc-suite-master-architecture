@@ -80,6 +80,8 @@ Run the complete local check with:
 .\scripts\verify.ps1 -Slow
 # include the slow suite and the 30 s proxy soak:
 .\scripts\verify.ps1 -Slow -Soak
+# also run cargo audit (requires cargo install cargo-audit --locked):
+.\scripts\verify.ps1 -Slow -Soak -Audit
 ```
 
 ## External blockers

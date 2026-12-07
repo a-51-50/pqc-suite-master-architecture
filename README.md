@@ -88,8 +88,9 @@ This separation is checked by `separation.signer-no-proxy` and
 - Detached RFC 3161 timestamps over exact bundle bytes, with optional OpenSSL
   CMS/TSA-chain verification, and portable evidence packs with SHA-256 manifests
   and end-to-end pack verification.
-- Companion KA create/write/finalize/share validated against a local DKG V10
-  node and queried back from SWM; VM mint awaits a funded EVM testnet node.
+- Companion KA create/write/finalize/share and VM publish validated on Base
+  Sepolia; two KAs were minted and independently checked on-chain. A second
+  local node synced and cross-verified them.
 
 ## What is not covered
 
