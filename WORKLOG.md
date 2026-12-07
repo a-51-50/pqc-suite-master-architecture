@@ -12,20 +12,19 @@ the snapshot table and the verification table current, then append a dated entry
 
 | Project | Branch | Latest commit | Commits | Verification |
 |---|---|---|---|---|
-| `pqc-dkg-signer` | `main` | `d3a31f4` (v0.1.5) | 111 | 89 tests default, 92 with `slh-dsa-128s` |
-| `pqc-tls-proxy-connector` | `main` | `ec50a34` (v0.1.3) | 61 | 32 active tests + 1 ignored soak |
-| `pqc-suite-master-architecture` | `main` | `90a115c` (v0.1.5) | 94 | doctor 76/76 |
+| `pqc-dkg-signer` | `main` | `9388343` (v0.1.6) | 112 | 90 tests default, 93 with `slh-dsa-128s` |
+| `pqc-tls-proxy-connector` | `main` | `c2f4328` (v0.1.4) | 62 | 32 active tests + 1 ignored soak |
+| `pqc-suite-master-architecture` | `main` | `24b0e53` (v0.1.6) | 96 | doctor 76/76 |
 
 *SHAs are the tagged release commits; post-release documentation commits may
-follow on `main`. Tags: `v0.1.0`–`v0.1.5`. Signer and master are at 0.1.5; the
-proxy is at 0.1.3.*
+follow on `main`. Tags: `v0.1.0`–`v0.1.6`. Signer and master are at 0.1.6; the
+proxy is at 0.1.4.*
 
 ## Paused here — next session
 
-Paused on 2026-12-07 after the 0.1.5 handoff-review remediation release: the
-security, chain-scope, event-author, revocation-order and proxy hardening
-findings are closed. Remaining work is the low-priority sweep, HANDOFF package,
-final independent re-review, and external team items.
+Paused on 2026-12-07 after the 0.1.6 low-sweep release. All review findings are
+closed; the remaining work is `HANDOFF.md`, the final independent re-review,
+and the external team items.
 
 Next recommended, in order:
 
@@ -404,6 +403,16 @@ both directions opened direct connections.
   rejection, mTLS graceful drain and `UPSTREAM_RESPONSE_TOO_LARGE`.
 - Released signer/master 0.1.5 and proxy 0.1.3. Tests: signer 89 default / 92
   SLH-DSA, proxy 32 active + soak, doctor 76/76, cargo audit clean.
+
+### 2026-12-07 (low sweep)
+
+- Signer: IRI validation before SPARQL interpolation, checked ABI offset
+  arithmetic, test-key labeling and real repository metadata.
+- Proxy: outer certificate signature algorithm check for `--require-pqc-cert`,
+  upstream credential rejection, SSE transport-warning header and
+  `panic = "abort"` in the release profile.
+- Released signer/master 0.1.6 and proxy 0.1.4. Tests: signer 90 default / 93
+  SLH-DSA, proxy 32 active + soak, doctor 76/76.
 
 ## Documentation map
 
