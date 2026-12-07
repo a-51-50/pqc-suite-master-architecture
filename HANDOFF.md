@@ -27,11 +27,11 @@ quantum-safe.
 
 ## Repositories and releases
 
-| Project | Repository | Release | Commit |
-|---|---|---|---|
-| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | `v0.1.6` | `24b0e53` |
-| DKG PQC signer | `a-51-50/pqc-dkg-signer` | `v0.1.6` | `9388343` |
-| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | `v0.1.4` | `c2f4328` |
+| Project | Repository | Release |
+|---|---|---|
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | `v0.1.7` |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | `v0.1.7` |
+| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | `v0.1.5` |
 
 All three are independent Cargo packages (`publish = false`), with no shared
 workspace and no path dependency. The full git history is preserved.

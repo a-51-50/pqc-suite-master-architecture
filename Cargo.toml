@@ -1,6 +1,6 @@
 [package]
 name = "pqc-suite-doctor"
-version = "0.1.6"
+version = "0.1.7"
 edition = "2021"
 rust-version = "1.87"
 description = "Architecture docs and conformance checker for the three independent PQC projects"
