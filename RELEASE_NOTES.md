@@ -1,7 +1,7 @@
-# Release notes — PQC hardening suite 0.1.5
+# Release notes — PQC hardening suite 0.1.6
 
 Release date: 2026-12-07
-Status: source release; handoff-review blockers closed, single-node and
+Status: source release; handoff-review remediation complete, single-node and
 two-node Base Sepolia verification complete, wide-area multi-host/HSM/FIPS
 work pending.
 
@@ -9,12 +9,22 @@ work pending.
 
 | Project | Repository | Version |
 |---|---|---|
-| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.5 |
-| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.5 |
-| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.3 |
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.6 |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.6 |
+| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.4 |
 
 The three projects stay separate: no workspace, no path dependency and
 `publish = false`.
+
+## 0.1.6
+
+Low-priority review sweep.
+
+- Signer: IRI validation before SPARQL interpolation, checked ABI offset
+  arithmetic, test-key labeling and real repository metadata.
+- Proxy: outer certificate signature algorithm check for `--require-pqc-cert`,
+  upstream URL credential rejection, SSE transport-warning header and
+  `panic = "abort"` in the release profile.
 
 ## 0.1.5
 
@@ -69,7 +79,7 @@ Handoff-review remediation release.
 
 | Check | Result |
 |---|---|
-| Signer tests | 89 default / 92 with SLH-DSA |
+| Signer tests | 90 default / 93 with SLH-DSA |
 | Proxy tests | 32 active / 1 ignored soak |
 | Master doctor | 76/76 |
 | Clippy `-D warnings` | clean in all three projects |
