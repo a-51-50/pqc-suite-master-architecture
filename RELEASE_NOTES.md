@@ -1,19 +1,33 @@
-# Release notes — PQC hardening suite 0.1.4
+# Release notes — PQC hardening suite 0.1.5
 
-Release date: 2026-12-06
-Status: source release; single-node and two-node Base Sepolia verification
-complete, wide-area multi-host/HSM/FIPS work pending.
+Release date: 2026-12-07
+Status: source release; handoff-review blockers closed, single-node and
+two-node Base Sepolia verification complete, wide-area multi-host/HSM/FIPS
+work pending.
 
 ## Projects
 
 | Project | Repository | Version |
 |---|---|---|
-| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.4 |
-| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.4 |
-| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.2 |
+| Master architecture + doctor | `a-51-50/pqc-suite-master-architecture` | 0.1.5 |
+| DKG PQC signer | `a-51-50/pqc-dkg-signer` | 0.1.5 |
+| TLS 1.3 proxy connector | `a-51-50/pqc-tls-proxy-connector` | 0.1.3 |
 
 The three projects stay separate: no workspace, no path dependency and
 `publish = false`.
+
+## 0.1.5
+
+Handoff-review remediation release.
+
+- Signer: case-insensitive `_meta` fallback, key-binding chain scope, separate
+  on-chain event author, latest-revocation selection, and an audit gate in
+  `verify.ps1`/CI.
+- Proxy: authentication before the shared rate limit with a separate failure
+  bucket, dot-segment path rejection, mTLS graceful drain, and
+  `UPSTREAM_RESPONSE_TOO_LARGE`.
+- Master docs reconciled with live status; integration contract now names
+  keccak256, not SHA-256.
 
 ## 0.1.4
 
@@ -55,8 +69,8 @@ The three projects stay separate: no workspace, no path dependency and
 
 | Check | Result |
 |---|---|
-| Signer tests | 87 default / 90 with SLH-DSA |
-| Proxy tests | 30 active / 1 ignored soak |
+| Signer tests | 89 default / 92 with SLH-DSA |
+| Proxy tests | 32 active / 1 ignored soak |
 | Master doctor | 76/76 |
 | Clippy `-D warnings` | clean in all three projects |
 | Cargo audit | 0 vulnerabilities (one dev-only advisory documented) |

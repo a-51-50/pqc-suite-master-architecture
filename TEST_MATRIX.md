@@ -97,13 +97,16 @@ test in this repository; `NEXT` means required before production.
 | mTLS client certificate accepted | PASS (private CA) |
 | Anonymous mTLS client rejected | PASS |
 | Revoked client certificate rejected | PASS (CA-signed CRL) |
-| CRL hot reload without restart | PASS (revoked client dropped, valid client kept) |
+| CRL hot reload without restart | PASS (new handshakes use the reloaded CRL; existing connections keep their session) |
 | Global rate limit returns 429 + metric | PASS (token bucket) |
 | Per-client rate limit returns 429 + metric | PASS (fingerprint/IP bucket) |
 | POST body forwarded to a lifecycle route | PASS |
 | Upstream 409 status/body preserved | PASS |
 | Non-`/api` paths rejected | PASS |
+| Dot-segment / encoded-traversal paths rejected | PASS |
 | Oversized request body rejected | PASS |
+| Oversized upstream response -> `UPSTREAM_RESPONSE_TOO_LARGE` | PASS |
+| Unauthenticated failures use a separate bucket | PASS (code inspection) |
 | Matching SPKI pin accepted | PASS |
 | Wrong SPKI pin rejected | PASS |
 | ML-DSA-65 cert accepted under `--require-pqc-cert` | PASS |
@@ -111,7 +114,7 @@ test in this repository; `NEXT` means required before production.
 | ML-DSA OID matcher | PASS (unit) |
 | Explicit loopback plaintext dev upstream | PASS |
 | TLS resumption/0-RTT disabled in code | PASS (inspection) |
-| Graceful shutdown with 30 s drain | PASS (inspection) |
+| Graceful shutdown with 30 s drain | PASS (plaintext and mTLS listeners) |
 | Negotiated group checked | PASS (integration) |
 | Rustls fallback CVE pin | PASS (dependency) |
 | Upstream certificate failure mapping | PASS (`UPSTREAM_CERT_INVALID`) |
